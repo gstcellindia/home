@@ -756,7 +756,7 @@
         </div>
       </div>
       <div class="db-table-scroll">
-        <table id="dbPreviewTable" style="width:100%;min-width:1300px;border-collapse:collapse;font-size:0.82rem;table-layout:fixed;word-break:break-word;"></table>
+        <table id="dbPreviewTable" style="width:100%;min-width:1230px;border-collapse:collapse;font-size:0.82rem;table-layout:fixed;word-break:break-word;"></table>
       </div>
       <div id="dbPaginationControls" style="display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:10px;"></div>
     </div>
@@ -2217,7 +2217,10 @@ function dbCreateRow() {
   mkInput('number', 'db-lab',       0);
   mkCombo(dbOtherHeadOptions, 'otherHead');
   mkInput('number', 'db-otherCash', 0);
-  mkInput('number', 'db-adv',       0);
+  const advInp = mkInput('number', 'db-adv', 0);
+  advInp.readOnly = true; advInp.tabIndex = -1;
+  advInp.title = 'Shows the Cash to Bank amount when "Bank to Advance" is switched on';
+  advInp.style.cursor = 'default'; advInp.style.fontWeight = '700'; advInp.style.color = '#92400e';
   mkCombo(dbSelect1Options,   'select1');
   mkInput('text',   'db-desc1');
   mkInput('number', 'db-income',    0);
@@ -2314,7 +2317,15 @@ function dbMakeBankWrap(inp, tr){
   const wrap=document.createElement('div'); wrap.className='db-bank-wrap';
   const tg=dbMakeMiniToggle('Bank to Advance (ON = amount moves from Bank to Advance)', ()=>dbSetRowBankAdv(tr, tr.dataset.bankAdv!=='1'));
   wrap.appendChild(inp); wrap.appendChild(tg);
+  inp.addEventListener('input', ()=>dbSyncAdvMirror(tr));
   return wrap;
+}
+
+// New Entry: Advance cell mirrors the Cash-to-Bank amount while Bank→Advance is on
+function dbSyncAdvMirror(tr){
+  const a = tr.querySelector('.db-adv'); if (!a) return;
+  const b = tr.querySelector('.db-bank');
+  a.value = (tr.dataset.bankAdv === '1' && b && b.value) ? dbParseAmt(b.value) : '';
 }
 
 // Cash-to-Bank cell → Bank-to-Advance mode
@@ -2326,6 +2337,7 @@ function dbSetRowBankAdv(tr, on){
   td.classList.toggle('db-adv-on', !!on);
   const tg = td.querySelector('.db-mini-toggle'); if (tg) tg.classList.toggle('on', !!on);
   td.title = on ? 'Bank to Advance' : '';
+  dbSyncAdvMirror(tr);
 }
 
 // Expenditure Head → Description → Expenditure cells of a row
@@ -2468,7 +2480,7 @@ function dbReadRowData(tr) {
     lab:       +tr.querySelector('.db-lab').value       ||0,
     otherHead: getCombo('otherHead'),
     otherCash: +tr.querySelector('.db-otherCash').value ||0,
-    adv:       +tr.querySelector('.db-adv').value       ||0,
+    adv:       0,   // Advance cell only mirrors the Bank→Advance amount
     select1:   getCombo('select1'),
     desc1:     tr.querySelector('.db-desc1').value,
     income:    +tr.querySelector('.db-income').value    ||0,
@@ -2733,8 +2745,8 @@ function dbComputeCumulativeMap() {
 function dbRenderPreviewTable(page) {
   const table=document.getElementById('dbPreviewTable');
   table.innerHTML='';
-  const cols=['Date','OP','LAB','Other Cash Head','Other Cash','Advance','Income Head (Bank)','Description','Other Income','Expenditure Head','Desc. (Cheque/Name)','Expenditure','Cash to Bank'];
-  const keys=['date','op','lab','otherHead','otherCash','adv','select1','desc1','income','select2','desc2','exp','bank'];
+  const cols=['Date','OP','LAB','Other Cash Head','Other Cash','Income Head (Bank)','Description','Other Income','Expenditure Head','Desc. (Cheque/Name)','Expenditure','Cash to Bank'];
+  const keys=['date','op','lab','otherHead','otherCash','select1','desc1','income','select2','desc2','exp','bank'];
   const cumMap = dbComputeCumulativeMap();
 
   // Build En→Ml maps for preview display
@@ -2750,8 +2762,7 @@ function dbRenderPreviewTable(page) {
   const hRow=document.createElement('tr');
   const thS='background:#1a56db;color:white;padding:5px 4px;text-align:center;border:1px solid rgba(255,255,255,0.15);font-size:0.75rem;';
   const thRedS='background:#a73d3d;color:white;padding:5px 4px;text-align:center;border:1px solid rgba(255,255,255,0.15);font-size:0.75rem;';
-  const thAmberS='background:#b45309;color:white;padding:5px 4px;text-align:center;border:1px solid rgba(255,255,255,0.15);font-size:0.75rem;';
-  cols.forEach(h=>{ const th=document.createElement('th'); th.textContent=h; th.style.cssText=(h==='Advance'?thAmberS:thS); hRow.appendChild(th); });
+  cols.forEach(h=>{ const th=document.createElement('th'); th.textContent=h; th.style.cssText=thS; hRow.appendChild(th); });
   const cashTh=document.createElement('th'); cashTh.textContent='Cash'; cashTh.style.cssText=thRedS; hRow.appendChild(cashTh);
   const bankTh=document.createElement('th'); bankTh.textContent='Bank'; bankTh.style.cssText=thRedS; hRow.appendChild(bankTh);
   const advTh=document.createElement('th'); advTh.textContent='Advance'; advTh.style.cssText=thRedS; hRow.appendChild(advTh);
@@ -2772,7 +2783,6 @@ function dbRenderPreviewTable(page) {
       const headKeys=['otherHead','select1','select2'];
       let val = (isMl && headKeys.includes(k) && previewMap[raw]) ? previewMap[raw] : raw;
       if (k === 'date') val = dbFmtDate(raw);
-      if (k === 'adv') { val = row.adv ? raw : ''; td.style.background = '#fff4d6'; }
       if(term&&raw.toLowerCase().includes(term.toLowerCase())) td.innerHTML=dbHighlightText(val,term);
       else td.textContent=val;
       // Amber marking for Bank→Advance and Expenditure-from-Advance entries
@@ -2815,7 +2825,7 @@ function dbRenderPreviewTable(page) {
   });
   if(!dbFilteredPreviewRows.length){
     const emptyRow=document.createElement('tr'); const emptyTd=document.createElement('td');
-    emptyTd.colSpan=17; emptyTd.textContent='No records found.';
+    emptyTd.colSpan=16; emptyTd.textContent='No records found.';
     emptyTd.style.cssText='text-align:center;padding:20px;color:#6b7280;font-style:italic;border:1px solid #d1d5db;';
     emptyRow.appendChild(emptyTd); tbody.appendChild(emptyRow);
   }
@@ -2838,8 +2848,8 @@ function dbRenderPagination(page){
 // ── Inline edit ──
 function dbStartInlineEdit(tr,row,editBtn){
   if(tr.dataset.editing==='1')return; tr.dataset.editing='1';
-  const keys=['date','op','lab','otherHead','otherCash','adv','select1','desc1','income','select2','desc2','exp','bank'];
-  const types={date:'date',op:'number',lab:'number',otherHead:'select-other',otherCash:'number',adv:'number',select1:'select-income',desc1:'text',income:'number',select2:'select-exp',desc2:'text',exp:'number',bank:'bank'};
+  const keys=['date','op','lab','otherHead','otherCash','select1','desc1','income','select2','desc2','exp','bank'];
+  const types={date:'date',op:'number',lab:'number',otherHead:'select-other',otherCash:'number',select1:'select-income',desc1:'text',income:'number',select2:'select-exp',desc2:'text',exp:'number',bank:'bank'};
   tr.dataset.bankAdv = row.bankToAdv ? '1' : '';
   tr.dataset.expAdv  = row.expFromAdv ? '1' : '';
   // Data cells are first 12; last cell is action
@@ -4104,11 +4114,11 @@ function dbGenerateReport(type){
 async function dbDownloadTemplate(){
   if(!window.XLSX){customAlert('Excel library not loaded yet.');return;}
   const wb=XLSX.utils.book_new();
-  const headers=['Date (dd-mm-yyyy)','OP','LAB','Other Cash Head','Other Cash','Advance','Income Head (Bank)','Description','Other Income','Expenditure Head','Description (Cheque No./Name)','Expenditure','Exp. from Advance (Y/N)','Cash Deposited to Bank','Bank to Advance (Y/N)'];
+  const headers=['Date (dd-mm-yyyy)','OP','LAB','Other Cash Head','Other Cash','Income Head (Bank)','Description','Other Income','Expenditure Head','Description (Cheque No./Name)','Expenditure','Exp. from Advance (Y/N)','Cash Deposited to Bank','Bank to Advance (Y/N)'];
   const entryData=[headers];
   for(let i=0;i<20;i++)entryData.push(Array(headers.length).fill(''));
   const wsEntry=XLSX.utils.aoa_to_sheet(entryData);
-  wsEntry['!cols']=[{wch:18},{wch:10},{wch:10},{wch:22},{wch:14},{wch:12},{wch:22},{wch:24},{wch:14},{wch:22},{wch:28},{wch:14},{wch:12},{wch:22},{wch:12}];
+  wsEntry['!cols']=[{wch:18},{wch:10},{wch:10},{wch:22},{wch:14},{wch:22},{wch:24},{wch:14},{wch:22},{wch:28},{wch:14},{wch:12},{wch:22},{wch:12}];
   const maxLen=Math.max(dbOtherHeadEn.length,dbSelect1En.length,dbSelect2En.length,1);
   const listsData=[['Other Cash Head','Income Head (Bank)','Expenditure Head']];
   for(let i=0;i<maxLen;i++)listsData.push([dbOtherHeadEn[i]||'',dbSelect1En[i]||'',dbSelect2En[i]||'']);
@@ -4140,10 +4150,11 @@ function dbHandleExcelUpload(event){
       const validS2=new Set(dbSelect2En.map(v=>v.toLowerCase()));
       // Column positions: new template (with Advance columns) or the older 12-column one
       const hdr=(rows[0]||[]).map(h=>String(h||'').trim().toLowerCase());
-      const isNew=hdr[5]==='advance';
-      const C=isNew
-        ? {op:1,lab:2,oh:3,oc:4,adv:5,s1:6,d1:7,inc:8,s2:9,d2:10,exp:11,expAdv:12,bank:13,bankAdv:14}
-        : {op:1,lab:2,oh:3,oc:4,adv:-1,s1:5,d1:6,inc:7,s2:8,d2:9,exp:10,expAdv:-1,bank:11,bankAdv:-1};
+      const C = hdr[5]==='advance'
+        ? {op:1,lab:2,oh:3,oc:4,s1:6,d1:7,inc:8,s2:9,d2:10,exp:11,expAdv:12,bank:13,bankAdv:14}   // earlier Advance template
+        : (hdr[11]||'').startsWith('exp. from advance')
+        ? {op:1,lab:2,oh:3,oc:4,s1:5,d1:6,inc:7,s2:8,d2:9,exp:10,expAdv:11,bank:12,bankAdv:13}    // current template
+        : {op:1,lab:2,oh:3,oc:4,s1:5,d1:6,inc:7,s2:8,d2:9,exp:10,expAdv:-1,bank:11,bankAdv:-1};   // old template
       const yes=v=>/^(y|yes|1|true|adv|advance)$/i.test(String(v||'').trim());
       dataRows.forEach((r,idx)=>{
         const trEl=formRows[idx]; if(!trEl)return;
@@ -4151,7 +4162,6 @@ function dbHandleExcelUpload(event){
         if(pd)trEl.querySelector('.db-date').value=pd;
         const setNum=(cls,val)=>{const n=parseFloat(String(val).replace(/[^0-9.]/g,''));if(!isNaN(n)&&n>0)trEl.querySelector(cls).value=n;};
         setNum('.db-op',r[C.op]);setNum('.db-lab',r[C.lab]);setNum('.db-otherCash',r[C.oc]);
-        if(C.adv>=0)setNum('.db-adv',r[C.adv]);
         setNum('.db-income',r[C.inc]);setNum('.db-exp',r[C.exp]);setNum('.db-bank',r[C.bank]);
         if(r[C.d1])trEl.querySelector('.db-desc1').value=String(r[C.d1]).trim();
         if(r[C.d2])trEl.querySelector('.db-desc2').value=String(r[C.d2]).trim();
@@ -4210,7 +4220,7 @@ function dbDownloadCashbookExcel() {
 
   const headers = [
     'Date','OP','LAB',
-    'Other Cash Head','Other Cash','Advance',
+    'Other Cash Head','Other Cash',
     'Income Head (Bank)','Description','Other Income',
     'Expenditure Head','Desc. (Cheque/Name)','Expenditure','Exp. From',
     'Cash Deposited to Bank','Bank to Advance'
@@ -4224,7 +4234,6 @@ function dbDownloadCashbookExcel() {
       r.lab   || '',
       tH(r.otherHead||''),
       r.otherCash || '',
-      r.adv || '',
       tH(r.select1||''),
       r.desc1 || '',
       r.income || '',
@@ -4242,15 +4251,15 @@ function dbDownloadCashbookExcel() {
   const sumIf = (f,pred) => exportRows.reduce((s,r)=>s+(pred(r)?(r[f]||0):0),0);
   const tRow = Array(headers.length).fill('');
   tRow[0]='Total';
-  tRow[1]=sum('op'); tRow[2]=sum('lab'); tRow[4]=sum('otherCash'); tRow[5]=sum('adv');
-  tRow[8]=sum('income'); tRow[11]=sum('exp');
-  tRow[13]=sumIf('bank',r=>!r.bankToAdv); tRow[14]=sumIf('bank',r=>!!r.bankToAdv);
+  tRow[1]=sum('op'); tRow[2]=sum('lab'); tRow[4]=sum('otherCash');
+  tRow[7]=sum('income'); tRow[10]=sum('exp');
+  tRow[12]=sumIf('bank',r=>!r.bankToAdv); tRow[13]=sumIf('bank',r=>!!r.bankToAdv);
   data.push(tRow);
 
   const ws = XLSX.utils.aoa_to_sheet(data);
   ws['!cols'] = [
     {wch:12},{wch:8},{wch:8},
-    {wch:22},{wch:12},{wch:12},
+    {wch:22},{wch:12},
     {wch:24},{wch:22},{wch:12},
     {wch:24},{wch:26},{wch:12},{wch:10},
     {wch:18},{wch:16}
