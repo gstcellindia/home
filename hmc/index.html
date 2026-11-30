@@ -113,8 +113,8 @@
 
     /* ── TILE ── */
     .tile {
-      background-color: #95c8ff; color: white; padding: 20px;
-      margin: 10px 5%; border-radius: 10px; width: 90%; box-sizing: border-box;
+      background-color: #95c8ff; color: white; padding: 20px 10px;
+      margin: 10px 2.5%; border-radius: 10px; width: 95%; box-sizing: border-box;
       display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
     }
     .tile input {
@@ -124,7 +124,7 @@
       overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
     .tile input:focus { border-color: #95c8ff; box-shadow: none; }
-    .tile1 { display: flex; flex-direction: column; align-items: flex-end; color: white; margin: 0 5%; width: 90%; }
+    .tile1 { display: flex; flex-direction: column; align-items: flex-end; color: white; margin: 0 2.5%; width: 95%; }
     .tile1 button {
       background-color: #95c8ff; border-radius: 5px; padding: 4px auto;
       cursor: pointer; border: 1px solid #95c8ff;
@@ -139,7 +139,7 @@
     #searchBox { border: 1px solid #95c8ff; border-radius: 5px; padding: 5px; }
     .table-controls {
       display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 10px; flex-wrap: wrap; width: 90%; margin-left: 5%;
+      margin-bottom: 10px; flex-wrap: wrap; width: 95%; margin-left: 2.5%;
     }
     .left-controls { flex: 1; text-align: left; }
     .right-controls { display: flex; gap: 15px; flex: 1; justify-content: flex-end; }
@@ -268,10 +268,10 @@
     .horizontal-info-bar {
       display: flex; justify-content: space-between; align-items: center;
       background-color: #f0f7ff; border: 1px solid #95c8ff; border-radius: 8px;
-      padding: 5px 10px; margin: 0px 5%; width: 90%; box-sizing: border-box; gap: 15px;
+      padding: 5px 5px; margin: 0px 2.5%; width: 95%; box-sizing: border-box; gap: 15px;
     }
     .info-label { font-weight: bold; color: #1a6fc4; }
-    .add-record-bar { display: flex; justify-content: flex-end; width: 90%; margin: 8px 5% 0 5%; }
+    .add-record-bar { display: flex; justify-content: flex-end; width: 95%; margin: 8px 2.5% 0 2.5%; }
     .btn-add-record {
       background: linear-gradient(to bottom, var(--primary-light), var(--primary));
       color: white; border: none; border-radius: var(--input-radius);
@@ -290,6 +290,36 @@
     /* New Entry table cell shading (headings unchanged) */
     #dbFormRows td.db-cell-amt  { background-color: #ffffff; }
     #dbFormRows td.db-cell-desc { background-color: #f8fbff; }
+    /* Advance column — light amber */
+    #dbFormRows td.db-cell-adv  { background-color: #fff4d6; }
+    #dbFormHeader th.db-th-adv  { background:#fde9b8 !important; color:#92400e !important; }
+    /* Amber state: Cash→Bank cell switched to Bank→Advance, and Expenditure
+       Head…Expenditure cells switched to "Expenditure from Advance". */
+    #dbFormRows td.db-adv-on, #dbPreviewTable td.db-adv-on { background-color: #fcd88a !important; }
+    /* Cash-to-Bank cell: text box + mini toggle at the right end */
+    .db-bank-wrap { display:flex; align-items:center; width:100%; }
+    .db-bank-wrap input { flex:1; min-width:0; }
+    .db-mini-toggle {
+      flex-shrink:0; position:relative; width:26px; height:14px; margin:0 3px;
+      border:none; border-radius:14px; background:#cbd5e1; cursor:pointer; padding:0;
+      transition:background .2s;
+    }
+    .db-mini-toggle::before {
+      content:''; position:absolute; left:2px; top:2px; width:10px; height:10px;
+      border-radius:50%; background:#fff; transition:transform .2s;
+    }
+    .db-mini-toggle.on { background:#d97706; }
+    .db-mini-toggle.on::before { transform:translateX(12px); }
+    .db-combo-advrow {
+      display:flex; align-items:center; justify-content:space-between; gap:6px;
+      border-bottom:1px solid #f3f4f6;
+    }
+    .db-combo-advlbl { font-size:0.7rem; color:#92400e; white-space:nowrap; padding-right:4px; display:flex; align-items:center; gap:3px; cursor:pointer; }
+    /* Shortcut list */
+    .db-sc-table { width:100%; border-collapse:collapse; font-size:0.84rem; }
+    .db-sc-table td { border:1px solid #e5e7eb; padding:6px 8px; text-align:left; background:#fff; }
+    .db-sc-table td:first-child { white-space:nowrap; width:1%; }
+    .db-kbd { display:inline-block; padding:1px 6px; border:1px solid #cbd5e1; border-bottom-width:2px; border-radius:4px; background:#f8fafc; font-family:monospace; font-size:0.8rem; color:#1e293b; }
     .total-row td { font-weight: bold; background: #e8f0fe !important; border-top: 2px solid #c8d3f0; }
 
     /* ── PHONE CHANGE POPUP ── */
@@ -350,9 +380,9 @@
     .db-accordion-header {
       display: flex; align-items: center; justify-content: space-between;
       background: linear-gradient(135deg, #1a56db, #1a3a8a);
-      color: white; padding: 11px 18px; border-radius: 8px;
+      color: white; padding: 11px 9px; border-radius: 8px;
       cursor: pointer; user-select: none;
-      margin: 14px 5%; width: 90%; box-sizing: border-box;
+      margin: 14px 2.5%; width: 95%; box-sizing: border-box;
       box-shadow: 0 2px 6px rgba(26,86,219,0.25);
       transition: background 0.2s;
     }
@@ -398,7 +428,7 @@
 
     /* ── FOOTER ── */
     .hmc-footer { background:#0f1628; color:#94a3b8; font-size:1.2rem; margin-top:32px; }
-    .hmc-footer-main { max-width:1200px; margin:0 auto; padding:32px 28px 24px; display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:32px; }
+    .hmc-footer-main { max-width:1200px; margin:0 auto; padding:32px 14px 24px; display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:32px; }
     .hmc-footer-logo { font-family:serif; font-size:2rem; font-weight:700; font-style:italic; color:#fff; margin-bottom:10px; display:flex; align-items:center; gap:8px; }
     .hmc-footer-logo img { width:28px; height:28px; object-fit:contain; }
     .hmc-footer p { font-size:1.15rem; line-height:1.6; color:#94a3b8; max-width:280px; }
@@ -411,7 +441,7 @@
     .hmc-footer-share { display:inline-flex; align-items:center; gap:6px; background:#e2b84a; color:#0f1628; border:none; border-radius:20px; padding:7px 16px; font-size:1.1rem; font-weight:700; cursor:pointer; margin-top:10px; transition:opacity .2s; }
     .hmc-footer-share:hover { opacity:.88; }
     .hmc-footer-divider { border:none; border-top:1px solid rgba(255,255,255,.07); margin:0; }
-    .hmc-footer-bottom { max-width:1200px; margin:0 auto; padding:14px 28px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+    .hmc-footer-bottom { max-width:1200px; margin:0 auto; padding:14px 14px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
     .hmc-footer-bottom p { font-size:1.1rem; }
     .hmc-footer-socials { display:flex; gap:8px; }
     .hmc-footer-social { width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.3rem; text-decoration:none; color:#fff; transition:transform .2s, opacity .2s; }
@@ -427,8 +457,8 @@
 
     /* ── APPROVAL STATUS ── */
     #approvalStatus {
-      display:none; margin:20px 5%; width:90%; box-sizing:border-box;
-      border-radius:12px; padding:28px 24px; text-align:center;
+      display:none; margin:20px 2.5%; width:95%; box-sizing:border-box;
+      border-radius:12px; padding:28px 12px; text-align:center;
     }
     #approvalStatus.pending {
       background:#fffbeb; border:2px solid #f59e0b;
@@ -446,7 +476,7 @@
       #loginPage { width: 88%; margin: 20px auto; }
       /* Office Details tile spans the full screen width on mobile, flush
          to both edges — no left/right margin. */
-      .tile { width: calc(100% - 6px); margin: 10px 3px; }
+      .tile { width: calc(100% - 3px); margin: 10px 1.5px; }
       .tile1 { width: 100%; margin: 0; }
       /* Day Book tables keep their full, readable column widths on mobile —
          they scroll horizontally inside .db-table-scroll instead of being
@@ -458,13 +488,13 @@
     }
     /* Day Book page-level sections — centered with side margins by default;
        mobile media query below drops them to full width, no side margin. */
-    #dbHeaderRow { margin: 18px 5% 0 5%; width: 90%; box-sizing: border-box; }
-    #dbEntryFormCard { margin: 0 5%; width: 90%; box-sizing: border-box; }
-    #dbPreviewCard { margin: 0 5% 20px; width: 90%; box-sizing: border-box; }
+    #dbHeaderRow { margin: 18px 2.5% 0 2.5%; width: 95%; box-sizing: border-box; }
+    #dbEntryFormCard { margin: 0 2.5%; width: 95%; box-sizing: border-box; padding-left: 9px !important; padding-right: 9px !important; }
+    #dbPreviewCard { margin: 0 2.5% 20px; width: 95%; box-sizing: border-box; padding-left: 9px !important; padding-right: 9px !important; }
     @media (max-width: 600px) {
       .table-controls { flex-direction: column; align-items: stretch; width: 100%; margin-left: 0; }
-      .horizontal-info-bar { flex-direction: column; align-items: flex-start; width: 96%; margin-left: 2%; }
-      .add-record-bar { width: 96%; margin: 8px 2% 0 2%; }
+      .horizontal-info-bar { flex-direction: column; align-items: flex-start; width: 98%; margin-left: 1%; }
+      .add-record-bar { width: 98%; margin: 8px 1% 0 1%; }
       #topBar {
         position: static !important;
         width: 100%; margin: 8px 0 10px 0;
@@ -476,10 +506,10 @@
       /* Every page-level section spans the full screen width, flush to both
          edges — no left/right margin or padding anywhere on mobile. */
       #approvalStatus { width: 100%; margin: 20px 0; }
-      .db-accordion-header { width: calc(100% - 6px); margin: 14px 3px; }
+      .db-accordion-header { width: calc(100% - 3px); margin: 14px 1.5px; }
       #dbHeaderRow { width: 100%; margin: 18px 0 0 0; }
-      #dbEntryFormCard { width: 100%; margin: 0; padding-left: 0; padding-right: 0; }
-      #dbPreviewCard { width: 100%; margin: 0 0 20px 0; padding-left: 0; padding-right: 0; }
+      #dbEntryFormCard { width: 100%; margin: 0; padding-left: 0 !important; padding-right: 0 !important; }
+      #dbPreviewCard { width: 100%; margin: 0 0 20px 0; padding-left: 0 !important; padding-right: 0 !important; }
 
       /* Day Book header — Excel Template / Upload Excel / Loan drop below the "Day Book" title */
       #dbHeaderLeft { flex-direction: column; align-items: flex-start; width: 100%; }
@@ -487,9 +517,10 @@
 
       /* Balance bar — Opening Cash, Opening Bank & the Add/Update button all
          share one row; Closing Cash & Closing Bank share a row below that. */
-      #dbObCashWrap, #dbObBankWrap, #dbBalanceBtnWrap { flex: 1 1 30%; min-width: 0 !important; }
+      #dbObCashWrap, #dbObBankWrap, #dbObAdvWrap, #dbBalanceBtnWrap { flex: 1 1 22%; min-width: 0 !important; }
+      #dbObCashWrap input, #dbObBankWrap input, #dbObAdvWrap input, #dbCbCashWrap input, #dbCbBankWrap input, #dbCbAdvWrap input { width: 100% !important; }
       #dbBalanceDivider { display: none; }
-      #dbCbCashWrap, #dbCbBankWrap { flex: 1 1 45%; min-width: 0 !important; }
+      #dbCbCashWrap, #dbCbBankWrap, #dbCbAdvWrap { flex: 1 1 30%; min-width: 0 !important; }
     }
   </style>
 </head>
@@ -558,7 +589,7 @@
 <!-- ════════════════════ MAIN APP ════════════════════ -->
 <div id="secondaryPage" class="hidden">
 
-  <div id="topBar" style="position:fixed;top:10px;right:15px;z-index:99999;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;max-width:94vw;">
+  <div id="topBar" style="position:fixed;top:10px;right:8px;z-index:99999;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;max-width:94vw;">
     <!-- Main Admin — pick a user to view/manage -->
     <div id="adminUserPickerWrap" class="hidden" style="display:flex;align-items:center;gap:8px;background:#0d3b66;padding:5px 12px;border-radius:20px;box-shadow:0 2px 6px rgba(0,0,0,0.15);">
       <span style="color:#ffd700;font-weight:700;font-size:0.85rem;white-space:nowrap;">👑 Admin — View User</span>
@@ -616,6 +647,7 @@
             <input type="file" id="dbExcelUpload" accept=".xlsx,.xls" style="display:none" onchange="dbHandleExcelUpload(event)">
           </label>
           <button class="btn-add-record" onclick="dbOpenLoanModal()" style="background:#7c3aed;">🏦 Loan</button>
+          <button class="btn-add-record" onclick="dbOpenShortcutModal()" style="background:#0f766e;" title="Keyboard shortcuts">⌨ Shortcuts</button>
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:8px;">
@@ -632,10 +664,10 @@
     <div class="db-accordion-body" id="dbEntryAccordionBody">
     <div id="dbEntryFormCard" style="background:#fff;border-radius:0 0 8px 8px;box-shadow:0 4px 8px rgba(0,0,0,0.08);padding:18px;">
       <div class="db-table-scroll" style="overflow-y:auto;max-height:420px;border:1px solid #e5e7eb;border-radius:6px;">
-        <table style="width:100%;min-width:1000px;border-collapse:collapse;font-size:0.78rem;table-layout:fixed;word-break:break-word;" id="dbFormTable">
+        <table style="width:100%;min-width:1100px;border-collapse:collapse;font-size:0.78rem;table-layout:fixed;word-break:break-word;" id="dbFormTable">
           <colgroup>
             <col style="width:9%"><col style="width:5%"><col style="width:5%">
-            <col style="width:9%"><col style="width:6%"><col style="width:9%"><col style="width:9%">
+            <col style="width:9%"><col style="width:6%"><col style="width:6%"><col style="width:9%"><col style="width:8%">
             <col style="width:6%"><col style="width:9%"><col style="width:8%"><col style="width:6%"><col style="width:8%"><col style="width:6%">
           </colgroup>
           <thead>
@@ -645,13 +677,14 @@
               <th style="background:#e8f0fe;color:#1a56db;padding:5px 3px;border:1px solid #d1d5db;font-size:0.75rem;position:sticky;top:0;z-index:2;">LAB</th>
               <th style="background:#e8f0fe;color:#1a56db;padding:5px 3px;border:1px solid #d1d5db;font-size:0.75rem;position:sticky;top:0;z-index:2;">Other Cash Head</th>
               <th style="background:#e8f0fe;color:#1a56db;padding:5px 3px;border:1px solid #d1d5db;font-size:0.75rem;position:sticky;top:0;z-index:2;">Other Cash</th>
+              <th class="db-th-adv" style="background:#e8f0fe;color:#1a56db;padding:5px 3px;border:1px solid #d1d5db;font-size:0.75rem;position:sticky;top:0;z-index:2;">Advance</th>
               <th style="background:#e8f0fe;color:#1a56db;padding:5px 3px;border:1px solid #d1d5db;font-size:0.75rem;position:sticky;top:0;z-index:2;">Income Head (Bank)</th>
               <th style="background:#e8f0fe;color:#1a56db;padding:5px 3px;border:1px solid #d1d5db;font-size:0.75rem;position:sticky;top:0;z-index:2;">Description</th>
               <th style="background:#e8f0fe;color:#1a56db;padding:5px 3px;border:1px solid #d1d5db;font-size:0.75rem;position:sticky;top:0;z-index:2;">Other Income</th>
               <th style="background:#e8f0fe;color:#1a56db;padding:5px 3px;border:1px solid #d1d5db;font-size:0.75rem;position:sticky;top:0;z-index:2;">Expenditure Head</th>
               <th style="background:#e8f0fe;color:#1a56db;padding:5px 3px;border:1px solid #d1d5db;font-size:0.75rem;position:sticky;top:0;z-index:2;">Desc. (Cheque/Name)</th>
               <th style="background:#e8f0fe;color:#1a56db;padding:5px 3px;border:1px solid #d1d5db;font-size:0.75rem;position:sticky;top:0;z-index:2;">Expenditure</th>
-              <th style="background:#e8f0fe;color:#1a56db;padding:5px 3px;border:1px solid #d1d5db;font-size:0.75rem;position:sticky;top:0;z-index:2;">Cash to Bank</th>
+              <th style="background:#e8f0fe;color:#1a56db;padding:5px 3px;border:1px solid #d1d5db;font-size:0.75rem;position:sticky;top:0;z-index:2;" title="Toggle at the right end of each cell = Bank to Advance">Cash to Bank <span style="font-weight:400;color:#92400e;">/ ⇄Adv</span></th>
               <th style="background:#e8f0fe;color:#1a56db;padding:5px 3px;border:1px solid #d1d5db;font-size:0.75rem;position:sticky;top:0;z-index:2;"></th>
             </tr>
           </thead>
@@ -680,6 +713,10 @@
           <label style="font-size:0.75rem;font-weight:600;color:#6b7280;">Opening Balance Bank</label>
           <input type="number" id="dbObBank" min="0" placeholder="0" oninput="dbUpdateClosingBalance()" onblur="dbAutoSaveBalances()" style="padding:5px 9px;border:1px solid #d1d5db;border-radius:8px;font-size:0.85rem;width:140px;outline:none;">
         </div>
+        <div style="display:flex;flex-direction:column;gap:3px;min-width:150px;" id="dbObAdvWrap">
+          <label style="font-size:0.75rem;font-weight:600;color:#92400e;">Opening Balance Advance</label>
+          <input type="number" id="dbObAdv" min="0" placeholder="0" oninput="dbUpdateClosingBalance()" onblur="dbAutoSaveBalances()" style="padding:5px 9px;border:1px solid #f3c56b;background:#fff8e6;border-radius:8px;font-size:0.85rem;width:140px;outline:none;">
+        </div>
         <div style="display:flex;align-items:flex-end;padding-bottom:1px;" id="dbBalanceBtnWrap">
           <button class="btn-add-record" id="dbBalanceSaveBtn" onclick="dbSaveBalances()">Add</button>
         </div>
@@ -691,6 +728,10 @@
         <div style="display:flex;flex-direction:column;gap:3px;min-width:150px;" id="dbCbBankWrap">
           <label style="font-size:0.75rem;font-weight:600;color:#6b7280;">Closing Balance Bank</label>
           <input type="number" id="dbCbBank" readonly="" placeholder="—" style="padding:5px 0;border:none;border-bottom:1.5px dashed #b0c8e8;border-radius:0;font-size:0.92rem;font-weight:700;color:#1a56db;background:transparent;width:140px;outline:none;cursor:default;">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:3px;min-width:150px;" id="dbCbAdvWrap">
+          <label style="font-size:0.75rem;font-weight:600;color:#92400e;">Closing Balance Advance</label>
+          <input type="number" id="dbCbAdv" readonly="" placeholder="—" style="padding:5px 0;border:none;border-bottom:1.5px dashed #f3c56b;border-radius:0;font-size:0.92rem;font-weight:700;color:#b45309;background:transparent;width:140px;outline:none;cursor:default;">
         </div>
       </div>
       <!-- Search row -->
@@ -715,7 +756,7 @@
         </div>
       </div>
       <div class="db-table-scroll">
-        <table id="dbPreviewTable" style="width:100%;min-width:1150px;border-collapse:collapse;font-size:0.82rem;table-layout:fixed;word-break:break-word;"></table>
+        <table id="dbPreviewTable" style="width:100%;min-width:1300px;border-collapse:collapse;font-size:0.82rem;table-layout:fixed;word-break:break-word;"></table>
       </div>
       <div id="dbPaginationControls" style="display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:10px;"></div>
     </div>
@@ -813,6 +854,37 @@
       </div>
     </div>
 
+    <!-- Keyboard shortcuts popup -->
+    <div id="dbShortcutModal" class="db-modal" style="z-index:10600;" onclick="if(event.target===this)dbCloseShortcutModal()">
+      <div class="db-modal-box" style="width:min(560px,95vw);max-height:88vh;overflow-y:auto;">
+        <h3 style="font-size:1rem;font-weight:600;margin:0 0 12px;color:#0f766e;">⌨ Keyboard Shortcuts</h3>
+        <div style="font-size:0.78rem;font-weight:700;color:#1a56db;margin:4px 0 6px;">New Entry table</div>
+        <table class="db-sc-table">
+          <tr><td><span class="db-kbd">Enter</span></td><td>From any cell (OP … Cash to Bank) — jump to the Date of the next row (a new row is added if needed; the date is carried forward).</td></tr>
+          <tr><td><span class="db-kbd">Tab</span> in Date</td><td>Skip the month/year segments and go straight to OP. Use <span class="db-kbd">←</span> <span class="db-kbd">→</span> inside the date to change month/year.</td></tr>
+          <tr><td><span class="db-kbd">Ctrl</span> + <span class="db-kbd">E</span></td><td>Go to Expenditure Head (same row if before it, otherwise next row).</td></tr>
+          <tr><td><span class="db-kbd">Ctrl</span> + <span class="db-kbd">I</span></td><td>In Expenditure Head (or its Description / Expenditure cell) — toggle Expenditure from <b>Bank</b> ⇄ <b style="color:#b45309;">Advance</b>. Cells turn amber when from Advance.</td></tr>
+          <tr><td><span class="db-kbd">Ctrl</span> + <span class="db-kbd">Q</span></td><td>Go to Cash to Bank of the same row.</td></tr>
+          <tr><td><span class="db-kbd">Ctrl</span> + <span class="db-kbd">S</span></td><td>Save Record.</td></tr>
+        </table>
+        <div style="font-size:0.78rem;font-weight:700;color:#1a56db;margin:14px 0 6px;">Inside a head dropdown</div>
+        <table class="db-sc-table">
+          <tr><td>Type</td><td>Filter the list.</td></tr>
+          <tr><td><span class="db-kbd">↑</span> <span class="db-kbd">↓</span></td><td>Move through the options.</td></tr>
+          <tr><td><span class="db-kbd">Tab</span> / <span class="db-kbd">Enter</span></td><td>Pick the highlighted option and move on (with nothing highlighted, Tab just moves to the next cell).</td></tr>
+          <tr><td><span class="db-kbd">Esc</span></td><td>Close the dropdown.</td></tr>
+        </table>
+        <div style="font-size:0.78rem;font-weight:700;color:#1a56db;margin:14px 0 6px;">Mouse toggles</div>
+        <table class="db-sc-table">
+          <tr><td>Cash to Bank toggle</td><td>Small switch at the right end of the cell — ON = <b style="color:#b45309;">Bank to Advance</b> (amount moves from Bank to Advance; cell turns amber).</td></tr>
+          <tr><td>Expenditure Head toggle</td><td>Switch on the "— Select —" line of the dropdown — ON = Expenditure from Advance.</td></tr>
+        </table>
+        <div style="display:flex;justify-content:flex-end;margin-top:14px;">
+          <button class="btn-add-record" onclick="dbCloseShortcutModal()">Close</button>
+        </div>
+      </div>
+    </div>
+
     <div id="dbYearModal" class="db-modal">
       <div class="db-modal-box" style="width:min(360px,95vw);">
         <h3 style="font-size:1rem;font-weight:600;margin-bottom:8px;color:#1a56db;">Add New Year</h3>
@@ -891,6 +963,7 @@
           <button onclick="dbGenerateReport(&#39;expenditure&#39;)" style="display:flex;flex-direction:column;align-items:center;gap:5px;padding:14px 8px;border:1.5px solid #d1d5db;border-radius:8px;background:white;cursor:pointer;font-size:0.83rem;font-weight:600;"><span style="font-size:1.5rem;">📉</span>Expenditure Register</button>
           <button onclick="dbGenerateReport(&#39;forum&#39;)" style="display:flex;flex-direction:column;align-items:center;gap:5px;padding:14px 8px;border:1.5px solid #d1d5db;border-radius:8px;background:white;cursor:pointer;font-size:0.83rem;font-weight:600;"><span style="font-size:1.5rem;">📋</span>Forum</button>
           <button onclick="dbGenerateReport(&#39;cheque&#39;)" style="display:flex;flex-direction:column;align-items:center;gap:5px;padding:14px 8px;border:1.5px solid #d1d5db;border-radius:8px;background:white;cursor:pointer;font-size:0.83rem;font-weight:600;"><span style="font-size:1.5rem;">🏦</span>Cheque Register</button>
+          <button onclick="dbGenerateReport(&#39;advance&#39;)" style="display:flex;flex-direction:column;align-items:center;gap:5px;padding:14px 8px;border:1.5px solid #f3c56b;border-radius:8px;background:#fffbeb;cursor:pointer;font-size:0.83rem;font-weight:600;"><span style="font-size:1.5rem;">💰</span>Advance Register</button>
           <button onclick="dbOpenIncomeBudgetConfig()" style="display:flex;flex-direction:column;align-items:center;gap:5px;padding:14px 8px;border:1.5px solid #d1d5db;border-radius:8px;background:white;cursor:pointer;font-size:0.83rem;font-weight:600;"><span style="font-size:1.5rem;">📊</span>Budget</button>
         </div>
         <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:18px;">
@@ -1669,7 +1742,10 @@ const dbInputStyle='display:block;width:100%;min-height:28px;padding:3px;border:
 // ══════════════════════════════════════════
 //  SEARCHABLE COMBO DROPDOWN
 // ══════════════════════════════════════════
-function dbMakeCombo(options, type, placeholderText) {
+function dbMakeCombo(options, type, placeholderText, cfg) {
+  // cfg.advToggle = { get:()=>bool, set:(bool)=>void } — when given (Expenditure
+  // Head), a Bank ⇄ Advance switch is shown on the "— Select —" line.
+  const advToggle = (cfg && cfg.advToggle) || null;
   // ── Searchable combo: typing in the main field filters the dropdown.
   //    Tab = select top/focused item. ↑↓ = navigate. Enter/Tab = confirm. Esc = close.
   const wrap = document.createElement('div');
@@ -1719,6 +1795,20 @@ function dbMakeCombo(options, type, placeholderText) {
       : currentOptions.slice();
 
     // ── — Select — (clear option) always at top when no filter ──
+    // For Expenditure Head this line also carries the Bank ⇄ Advance toggle.
+    let topParent = list;
+    if (advToggle) {
+      const advRow = document.createElement('div');
+      advRow.className = 'db-combo-advrow';
+      list.appendChild(advRow);
+      topParent = advRow;
+      if (f) {
+        const sp = document.createElement('span');
+        sp.textContent = 'Expenditure from:';
+        sp.style.cssText = 'font-size:0.72rem;color:#6b7280;padding:6px 10px;';
+        advRow.appendChild(sp);
+      }
+    }
     if (!f) {
       const clearItem = document.createElement('div');
       clearItem.className = 'db-combo-option db-combo-clear';
@@ -1732,7 +1822,25 @@ function dbMakeCombo(options, type, placeholderText) {
         hidden.dispatchEvent(new Event('change', { bubbles: true }));
         closeDD();
       });
-      list.appendChild(clearItem);
+      if (advToggle) clearItem.style.flex = '1';
+      topParent.appendChild(clearItem);
+    }
+    if (advToggle) {
+      const lbl = document.createElement('span');
+      lbl.className = 'db-combo-advlbl';
+      lbl.title = 'Expenditure from Bank / Advance  (Ctrl+I)';
+      const tg = document.createElement('button');
+      tg.type = 'button'; tg.tabIndex = -1;
+      tg.className = 'db-mini-toggle' + (advToggle.get() ? ' on' : '');
+      lbl.append('Bank', tg, 'Adv');
+      lbl.addEventListener('mousedown', e => { e.preventDefault(); e.stopPropagation(); isSelecting = true; });
+      lbl.addEventListener('mouseup', e => {
+        e.stopPropagation();
+        isSelecting = false;
+        advToggle.set(!advToggle.get());
+        tg.classList.toggle('on', advToggle.get());
+      });
+      topParent.appendChild(lbl);
     }
 
     if (!filtered.length) {
@@ -2075,8 +2183,9 @@ function dbCreateRow() {
   // Helper to make a plain input cell
   const mkInput = (type, cls, min) => {
     const td = document.createElement('td'); td.style.cssText = dbCellStyle;
-    // Amount columns → white cells; description columns → lighter tint.
-    if (['db-op','db-lab','db-otherCash','db-income','db-exp','db-bank'].includes(cls)) td.classList.add('db-cell-amt');
+    // Amount columns → white cells; description columns → lighter tint; Advance → light amber.
+    if (cls === 'db-adv') td.classList.add('db-cell-adv');
+    else if (['db-op','db-lab','db-otherCash','db-income','db-exp','db-bank'].includes(cls)) td.classList.add('db-cell-amt');
     else if (cls === 'db-desc1' || cls === 'db-desc2') td.classList.add('db-cell-desc');
     const inp = document.createElement('input');
     inp.type = type; inp.className = cls; inp.style.cssText = dbInputStyle;
@@ -2086,9 +2195,9 @@ function dbCreateRow() {
   };
 
   // Helper to make a combo cell
-  const mkCombo = (opts, type) => {
+  const mkCombo = (opts, type, cfg) => {
     const td = document.createElement('td'); td.style.cssText = dbCellStyle;
-    const combo = dbMakeCombo(opts, type);
+    const combo = dbMakeCombo(opts, type, undefined, cfg);
     td.appendChild(combo); row.appendChild(td);
     return combo;
   };
@@ -2108,13 +2217,19 @@ function dbCreateRow() {
   mkInput('number', 'db-lab',       0);
   mkCombo(dbOtherHeadOptions, 'otherHead');
   mkInput('number', 'db-otherCash', 0);
+  mkInput('number', 'db-adv',       0);
   mkCombo(dbSelect1Options,   'select1');
   mkInput('text',   'db-desc1');
   mkInput('number', 'db-income',    0);
-  mkCombo(dbSelect2Options,   'select2');
+  mkCombo(dbSelect2Options,   'select2', {
+    advToggle: { get: () => row.dataset.expAdv === '1', set: v => dbSetRowExpAdv(row, v) }
+  });
   mkInput('text',   'db-desc2');
   mkInput('number', 'db-exp',       0);
-  mkInput('number', 'db-bank',      0);
+  // Cash to Bank — text cell with a small "Bank to Advance" toggle at the right end
+  const bankTd = document.createElement('td'); bankTd.style.cssText = dbCellStyle; bankTd.classList.add('db-cell-amt');
+  bankTd.appendChild(dbMakeBankWrap(dbMakeAmtTextInput('db-bank', dbInputStyle), row));
+  row.appendChild(bankTd);
 
   // Add (+) and Delete (✕) buttons — rightmost column
   const delTd = document.createElement('td');
@@ -2140,6 +2255,8 @@ function dbCreateRow() {
     else {
       row.querySelectorAll('input').forEach(i => i.value = '');
       row.querySelectorAll('.db-combo-val').forEach(h => { h.value = ''; h.parentElement._setValue(''); });
+      dbSetRowBankAdv(row, false);
+      dbSetRowExpAdv(row, false);
     }
   });
 
@@ -2162,8 +2279,99 @@ function dbBuildFormRows(count) {
     c.addEventListener('keydown', dbFormCtrlENav);
     c.addEventListener('keydown', dbFormCtrlQNav);
     c.addEventListener('keydown', dbFormCtrlSSave);
+    c.addEventListener('keydown', dbFormCtrlINav);
   }
 }
+
+// ══════════════════════════════════════════
+//  ADVANCE helpers
+// ══════════════════════════════════════════
+function dbParseAmt(v){ const n=parseFloat(String(v==null?'':v).replace(/[^0-9.]/g,'')); return isNaN(n)?0:n; }
+
+// Text box that only accepts digits and a decimal point (used for Cash to Bank)
+function dbMakeAmtTextInput(cls, css){
+  const inp=document.createElement('input');
+  inp.type='text'; inp.inputMode='decimal'; inp.autocomplete='off';
+  if(cls) inp.className=cls;
+  if(css) inp.style.cssText=css;
+  inp.addEventListener('input',()=>{
+    let v=inp.value.replace(/[^0-9.]/g,'');
+    const i=v.indexOf('.'); if(i>=0) v=v.slice(0,i+1)+v.slice(i+1).replace(/\./g,'');
+    if(v!==inp.value) inp.value=v;
+  });
+  return inp;
+}
+
+function dbMakeMiniToggle(title, onToggle){
+  const tg=document.createElement('button');
+  tg.type='button'; tg.tabIndex=-1; tg.className='db-mini-toggle'; tg.title=title;
+  tg.addEventListener('mousedown', e=>e.preventDefault()); // keep focus where it is
+  tg.addEventListener('click', e=>{ e.preventDefault(); e.stopPropagation(); onToggle(); });
+  return tg;
+}
+
+function dbMakeBankWrap(inp, tr){
+  const wrap=document.createElement('div'); wrap.className='db-bank-wrap';
+  const tg=dbMakeMiniToggle('Bank to Advance (ON = amount moves from Bank to Advance)', ()=>dbSetRowBankAdv(tr, tr.dataset.bankAdv!=='1'));
+  wrap.appendChild(inp); wrap.appendChild(tg);
+  return wrap;
+}
+
+// Cash-to-Bank cell → Bank-to-Advance mode
+function dbSetRowBankAdv(tr, on){
+  tr.dataset.bankAdv = on ? '1' : '';
+  const inp = tr.querySelector('.db-bank, input[data-key="bank"]');
+  const td = inp && inp.closest('td');
+  if (!td) return;
+  td.classList.toggle('db-adv-on', !!on);
+  const tg = td.querySelector('.db-mini-toggle'); if (tg) tg.classList.toggle('on', !!on);
+  td.title = on ? 'Bank to Advance' : '';
+}
+
+// Expenditure Head → Description → Expenditure cells of a row
+function dbExpAdvCells(tr){
+  const h = tr.querySelector('.db-combo-val.db-select2');
+  const td = h && h.closest('td');
+  if (!td) return [];
+  const a = td.nextElementSibling, b = a && a.nextElementSibling;
+  return [td, a, b].filter(Boolean);
+}
+
+// Expenditure from Bank (off) / from Advance (on)
+function dbSetRowExpAdv(tr, on){
+  tr.dataset.expAdv = on ? '1' : '';
+  dbExpAdvCells(tr).forEach(td => td.classList.toggle('db-adv-on', !!on));
+  tr.querySelectorAll('.db-combo-advlbl .db-mini-toggle').forEach(t => t.classList.toggle('on', !!on));
+}
+
+// Ctrl+I in Expenditure Head (or its Description / Expenditure cell) → toggle Bank ⇄ Advance
+function dbFormCtrlINav(e){
+  if(!(e.ctrlKey||e.metaKey) || e.altKey || e.shiftKey || (e.key||'').toLowerCase()!=='i') return;
+  const t=e.target;
+  if(!t || t.tagName!=='INPUT') return;
+  const tr=t.closest('tr'), td=t.closest('td');
+  if(!tr || !td || !dbExpAdvCells(tr).includes(td)) return;
+  e.preventDefault();
+  dbSetRowExpAdv(tr, tr.dataset.expAdv!=='1');
+}
+
+// Effect of one saved entry on the three balances
+function dbRowDelta(r){
+  const b=r.bank||0, e=r.exp||0, ba=!!r.bankToAdv, ea=!!r.expFromAdv;
+  return {
+    cash: (r.op||0)+(r.lab||0)+(r.otherCash||0) - (ba?0:b),
+    bank: (r.income||0) - (ea?0:e) + (ba?-b:b),
+    adv:  (r.adv||0) + (ba?b:0) - (ea?e:0)
+  };
+}
+
+// ── Shortcut popup ──
+function dbOpenShortcutModal(){ document.getElementById('dbShortcutModal').style.display='flex'; }
+function dbCloseShortcutModal(){ document.getElementById('dbShortcutModal').style.display='none'; }
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ const m=document.getElementById('dbShortcutModal'); if(m && m.style.display==='flex') dbCloseShortcutModal(); } });
+document.addEventListener('DOMContentLoaded', ()=>{
+  const pt=document.getElementById('dbPreviewTable'); if(pt) pt.addEventListener('keydown', dbFormCtrlINav);
+});
 
 // Enter in any cell from OP to Cash to Bank → jump to the Date cell of the
 // next row (creating a row if this is the last one). If that row has no date
@@ -2260,16 +2468,19 @@ function dbReadRowData(tr) {
     lab:       +tr.querySelector('.db-lab').value       ||0,
     otherHead: getCombo('otherHead'),
     otherCash: +tr.querySelector('.db-otherCash').value ||0,
+    adv:       +tr.querySelector('.db-adv').value       ||0,
     select1:   getCombo('select1'),
     desc1:     tr.querySelector('.db-desc1').value,
     income:    +tr.querySelector('.db-income').value    ||0,
     select2:   getCombo('select2'),
     desc2:     tr.querySelector('.db-desc2').value,
     exp:       +tr.querySelector('.db-exp').value       ||0,
-    bank:      +tr.querySelector('.db-bank').value      ||0,
+    bank:      dbParseAmt(tr.querySelector('.db-bank').value),
+    bankToAdv: tr.dataset.bankAdv === '1',
+    expFromAdv: tr.dataset.expAdv === '1',
   };
 }
-function dbHasData(r){ return r.op||r.lab||r.otherCash||r.bank||r.income||r.desc1||r.exp||r.desc2; }
+function dbHasData(r){ return r.op||r.lab||r.otherCash||r.adv||r.bank||r.income||r.desc1||r.exp||r.desc2; }
 function dbValidateHeads(r,label){
   if(r.otherCash&&!r.otherHead){customAlert(`Row ${label}: "Other Cash Head" not selected.`);return false;}
   if((r.income||r.desc1)&&!r.select1){customAlert(`Row ${label}: "Income Head (Bank)" not selected.`);return false;}
@@ -2322,6 +2533,7 @@ async function dbLoadPreviewTable() {
       const b=balSnap.data();
       document.getElementById('dbObCash').value=b.obCash||'';
       document.getElementById('dbObBank').value=b.obBank||'';
+      document.getElementById('dbObAdv').value=b.obAdv||'';
       document.getElementById('dbBalanceSaveBtn').textContent='Update';
     } else {
       document.getElementById('dbBalanceSaveBtn').textContent='Add';
@@ -2366,7 +2578,7 @@ function dbYearsUpTo(year) {
 async function dbComputeClosingBalanceUpTo(uptoYear) {
   const { collection, getDocs, query, orderBy, doc, getDoc } = window._fsHelpers;
   const years = dbYearsUpTo(uptoYear);
-  let runCash = 0, runBank = 0;
+  let runCash = 0, runBank = 0, runAdv = 0;
   for (const y of years) {
     try {
       const balSnap = await getDoc(doc(window._db, `hmc_daybook/${activeUid}/years/${y}/meta/balances`));
@@ -2374,16 +2586,16 @@ async function dbComputeClosingBalanceUpTo(uptoYear) {
         const b = balSnap.data();
         runCash = b.obCash || 0;
         runBank = b.obBank || 0;
+        runAdv  = b.obAdv  || 0;
       }
       const entriesSnap = await getDocs(query(collection(window._db, `hmc_daybook/${activeUid}/years/${y}/entries`), orderBy('date','asc')));
       entriesSnap.forEach(d=>{
-        const r = d.data();
-        runCash += (r.op||0) + (r.lab||0) + (r.otherCash||0) - (r.bank||0);
-        runBank += (r.income||0) - (r.exp||0) + (r.bank||0);
+        const dl = dbRowDelta(d.data());
+        runCash += dl.cash; runBank += dl.bank; runAdv += dl.adv;
       });
     } catch(e) { /* skip a year that errors out and keep rolling */ }
   }
-  return { cash: runCash, bank: runBank };
+  return { cash: runCash, bank: runBank, adv: runAdv };
 }
 
 // Pull the previous year's chained closing balance and use it as the default
@@ -2392,42 +2604,46 @@ async function dbComputeClosingBalanceUpTo(uptoYear) {
 // if the user never explicitly clicks Add/Update for this year.
 async function dbPrefillOpeningBalanceFromPrevYear(year) {
   const prevYear = dbPrevYearKey(year);
-  if (!prevYear) { document.getElementById('dbObCash').value=''; document.getElementById('dbObBank').value=''; return; }
+  if (!prevYear) { document.getElementById('dbObCash').value=''; document.getElementById('dbObBank').value=''; document.getElementById('dbObAdv').value=''; return; }
   try {
     const years = dbYearsUpTo(prevYear);
     if (!years.length) {
       document.getElementById('dbObCash').value='';
       document.getElementById('dbObBank').value='';
+      document.getElementById('dbObAdv').value='';
       return;
     }
     const result = await dbComputeClosingBalanceUpTo(prevYear);
     document.getElementById('dbObCash').value = result.cash.toFixed(2);
     document.getElementById('dbObBank').value = result.bank.toFixed(2);
+    document.getElementById('dbObAdv').value  = result.adv.toFixed(2);
     try {
-      await dbSaveBalancesCore(year, result.cash, result.bank);
+      await dbSaveBalancesCore(year, result.cash, result.bank, result.adv);
       document.getElementById('dbBalanceSaveBtn').textContent='Update';
     } catch(e) { /* if silent persist fails, the visible "Add" button still lets the user save manually */ }
   } catch(e) {
     // If anything goes wrong, just leave the fields blank for manual entry
     document.getElementById('dbObCash').value='';
     document.getElementById('dbObBank').value='';
+    document.getElementById('dbObAdv').value='';
   }
 }
 
 // ── Balances ──
-async function dbSaveBalancesCore(year, obCash, obBank) {
+async function dbSaveBalancesCore(year, obCash, obBank, obAdv) {
   const { doc, setDoc, serverTimestamp } = window._fsHelpers;
   await setDoc(doc(window._db,`hmc_daybook/${activeUid}/years/${year}/meta/balances`),
-    { obCash:+obCash||0, obBank:+obBank||0, updatedAt: serverTimestamp() });
+    { obCash:+obCash||0, obBank:+obBank||0, obAdv:+obAdv||0, updatedAt: serverTimestamp() });
 }
 
 async function dbSaveBalances() {
   const obCash=document.getElementById('dbObCash').value.trim()||0;
   const obBank=document.getElementById('dbObBank').value.trim()||0;
+  const obAdv=document.getElementById('dbObAdv').value.trim()||0;
   const year=document.getElementById('dbTargetSheet').value;
   dbShowOverlay('Saving balances…');
   try {
-    await dbSaveBalancesCore(year, obCash, obBank);
+    await dbSaveBalancesCore(year, obCash, obBank, obAdv);
     document.getElementById('dbBalanceSaveBtn').textContent='Update';
     dbUpdateClosingBalance();
     dbShowMsg('Opening balances saved.','success');
@@ -2442,8 +2658,9 @@ async function dbAutoSaveBalances() {
   if (!year || !currentUser) return;
   const obCash=document.getElementById('dbObCash').value.trim()||0;
   const obBank=document.getElementById('dbObBank').value.trim()||0;
+  const obAdv=document.getElementById('dbObAdv').value.trim()||0;
   try {
-    await dbSaveBalancesCore(year, obCash, obBank);
+    await dbSaveBalancesCore(year, obCash, obBank, obAdv);
     document.getElementById('dbBalanceSaveBtn').textContent='Update';
   } catch(e) { /* fail silently — the visible Add/Update button remains available */ }
 }
@@ -2451,17 +2668,12 @@ async function dbAutoSaveBalances() {
 function dbUpdateClosingBalance() {
   const obCash=parseFloat(document.getElementById('dbObCash').value)||0;
   const obBank=parseFloat(document.getElementById('dbObBank').value)||0;
-  let sumOP=0,sumLAB=0,sumOtherCash=0,sumBank=0,sumOtherIncome=0,sumExp=0;
-  dbAllPreviewRows.forEach(r=>{
-    sumOP         +=r.op        ||0;
-    sumLAB        +=r.lab       ||0;
-    sumOtherCash  +=r.otherCash ||0;
-    sumBank       +=r.bank      ||0;
-    sumOtherIncome+=r.income    ||0;
-    sumExp        +=r.exp       ||0;
-  });
-  document.getElementById('dbCbCash').value=(obCash+sumOP+sumLAB+sumOtherCash-sumBank).toFixed(2);
-  document.getElementById('dbCbBank').value=(obBank+sumOtherIncome+sumBank-sumExp).toFixed(2);
+  const obAdv =parseFloat(document.getElementById('dbObAdv').value)||0;
+  let c=obCash, b=obBank, a=obAdv;
+  dbAllPreviewRows.forEach(r=>{ const d=dbRowDelta(r); c+=d.cash; b+=d.bank; a+=d.adv; });
+  document.getElementById('dbCbCash').value=c.toFixed(2);
+  document.getElementById('dbCbBank').value=b.toFixed(2);
+  document.getElementById('dbCbAdv').value=a.toFixed(2);
 }
 
 // ── Search / Filter ──
@@ -2507,12 +2719,13 @@ function dbComputeCumulativeMap() {
   // starting from the saved Opening Balances. dbAllPreviewRows is already ordered by date asc.
   const obCash = parseFloat(document.getElementById('dbObCash').value) || 0;
   const obBank = parseFloat(document.getElementById('dbObBank').value) || 0;
-  let runCash = obCash, runBank = obBank;
+  const obAdv  = parseFloat(document.getElementById('dbObAdv').value)  || 0;
+  let runCash = obCash, runBank = obBank, runAdv = obAdv;
   const map = {};
   dbAllPreviewRows.forEach(r => {
-    runCash += (r.op || 0) + (r.lab || 0) + (r.otherCash || 0) - (r.bank || 0);
-    runBank += (r.income || 0) - (r.exp || 0) + (r.bank || 0);
-    map[r.id] = { cash: runCash, bank: runBank };
+    const d = dbRowDelta(r);
+    runCash += d.cash; runBank += d.bank; runAdv += d.adv;
+    map[r.id] = { cash: runCash, bank: runBank, adv: runAdv };
   });
   return map;
 }
@@ -2520,8 +2733,8 @@ function dbComputeCumulativeMap() {
 function dbRenderPreviewTable(page) {
   const table=document.getElementById('dbPreviewTable');
   table.innerHTML='';
-  const cols=['Date','OP','LAB','Other Cash Head','Other Cash','Income Head (Bank)','Description','Other Income','Expenditure Head','Desc. (Cheque/Name)','Expenditure','Cash to Bank'];
-  const keys=['date','op','lab','otherHead','otherCash','select1','desc1','income','select2','desc2','exp','bank'];
+  const cols=['Date','OP','LAB','Other Cash Head','Other Cash','Advance','Income Head (Bank)','Description','Other Income','Expenditure Head','Desc. (Cheque/Name)','Expenditure','Cash to Bank'];
+  const keys=['date','op','lab','otherHead','otherCash','adv','select1','desc1','income','select2','desc2','exp','bank'];
   const cumMap = dbComputeCumulativeMap();
 
   // Build En→Ml maps for preview display
@@ -2537,9 +2750,11 @@ function dbRenderPreviewTable(page) {
   const hRow=document.createElement('tr');
   const thS='background:#1a56db;color:white;padding:5px 4px;text-align:center;border:1px solid rgba(255,255,255,0.15);font-size:0.75rem;';
   const thRedS='background:#a73d3d;color:white;padding:5px 4px;text-align:center;border:1px solid rgba(255,255,255,0.15);font-size:0.75rem;';
-  cols.forEach(h=>{ const th=document.createElement('th'); th.textContent=h; th.style.cssText=thS; hRow.appendChild(th); });
+  const thAmberS='background:#b45309;color:white;padding:5px 4px;text-align:center;border:1px solid rgba(255,255,255,0.15);font-size:0.75rem;';
+  cols.forEach(h=>{ const th=document.createElement('th'); th.textContent=h; th.style.cssText=(h==='Advance'?thAmberS:thS); hRow.appendChild(th); });
   const cashTh=document.createElement('th'); cashTh.textContent='Cash'; cashTh.style.cssText=thRedS; hRow.appendChild(cashTh);
   const bankTh=document.createElement('th'); bankTh.textContent='Bank'; bankTh.style.cssText=thRedS; hRow.appendChild(bankTh);
+  const advTh=document.createElement('th'); advTh.textContent='Advance'; advTh.style.cssText=thRedS; hRow.appendChild(advTh);
   const actTh=document.createElement('th'); actTh.textContent='Act.'; actTh.style.cssText=thS; hRow.appendChild(actTh);
   thead.appendChild(hRow); table.appendChild(thead);
   const tbody=document.createElement('tbody');
@@ -2557,8 +2772,19 @@ function dbRenderPreviewTable(page) {
       const headKeys=['otherHead','select1','select2'];
       let val = (isMl && headKeys.includes(k) && previewMap[raw]) ? previewMap[raw] : raw;
       if (k === 'date') val = dbFmtDate(raw);
+      if (k === 'adv') { val = row.adv ? raw : ''; td.style.background = '#fff4d6'; }
       if(term&&raw.toLowerCase().includes(term.toLowerCase())) td.innerHTML=dbHighlightText(val,term);
       else td.textContent=val;
+      // Amber marking for Bank→Advance and Expenditure-from-Advance entries
+      if (k === 'bank' && row.bankToAdv) {
+        td.classList.add('db-adv-on'); td.title = 'Bank to Advance';
+        const tag=document.createElement('div'); tag.textContent='Bank→Adv'; tag.style.cssText='font-size:0.65rem;color:#92400e;font-weight:700;';
+        td.appendChild(tag);
+      }
+      if (row.expFromAdv && (k==='select2'||k==='desc2'||k==='exp')) {
+        td.classList.add('db-adv-on');
+        if (k==='exp') { const tag=document.createElement('div'); tag.textContent='from Adv'; tag.style.cssText='font-size:0.65rem;color:#92400e;font-weight:700;'; td.appendChild(tag); }
+      }
       tr.appendChild(td);
     });
     // Cumulative Cash / Bank columns — shown in red
@@ -2571,6 +2797,10 @@ function dbRenderPreviewTable(page) {
     bankTd.style.cssText='border:1px solid #d1d5db;padding:4px;font-size:0.78rem;text-align:right;color:#a73d3d;font-weight:700;vertical-align:top;';
     bankTd.textContent=dbFmt(cum.bank);
     tr.appendChild(bankTd);
+    const advTd=document.createElement('td');
+    advTd.style.cssText='border:1px solid #d1d5db;padding:4px;font-size:0.78rem;text-align:right;color:#a73d3d;font-weight:700;vertical-align:top;';
+    advTd.textContent=dbFmt(cum.adv||0);
+    tr.appendChild(advTd);
     // Action buttons — rightmost
     const actTd=document.createElement('td'); actTd.style.cssText='padding:2px;border:1px solid #d1d5db;text-align:center;white-space:nowrap;vertical-align:middle;';
     const editBtn=document.createElement('button');
@@ -2585,7 +2815,7 @@ function dbRenderPreviewTable(page) {
   });
   if(!dbFilteredPreviewRows.length){
     const emptyRow=document.createElement('tr'); const emptyTd=document.createElement('td');
-    emptyTd.colSpan=15; emptyTd.textContent='No records found.';
+    emptyTd.colSpan=17; emptyTd.textContent='No records found.';
     emptyTd.style.cssText='text-align:center;padding:20px;color:#6b7280;font-style:italic;border:1px solid #d1d5db;';
     emptyRow.appendChild(emptyTd); tbody.appendChild(emptyRow);
   }
@@ -2608,8 +2838,10 @@ function dbRenderPagination(page){
 // ── Inline edit ──
 function dbStartInlineEdit(tr,row,editBtn){
   if(tr.dataset.editing==='1')return; tr.dataset.editing='1';
-  const keys=['date','op','lab','otherHead','otherCash','select1','desc1','income','select2','desc2','exp','bank'];
-  const types={date:'date',op:'number',lab:'number',otherHead:'select-other',otherCash:'number',select1:'select-income',desc1:'text',income:'number',select2:'select-exp',desc2:'text',exp:'number',bank:'number'};
+  const keys=['date','op','lab','otherHead','otherCash','adv','select1','desc1','income','select2','desc2','exp','bank'];
+  const types={date:'date',op:'number',lab:'number',otherHead:'select-other',otherCash:'number',adv:'number',select1:'select-income',desc1:'text',income:'number',select2:'select-exp',desc2:'text',exp:'number',bank:'bank'};
+  tr.dataset.bankAdv = row.bankToAdv ? '1' : '';
+  tr.dataset.expAdv  = row.expFromAdv ? '1' : '';
   // Data cells are first 12; last cell is action
   const allCells=Array.from(tr.cells);
   const dataCells=allCells.slice(0, keys.length);
@@ -2617,13 +2849,22 @@ function dbStartInlineEdit(tr,row,editBtn){
     const key=keys[i]; const type=types[key]; const val=String(row[key]||'');
     td.style.padding='1px 2px'; td.innerHTML='';
     let input;
+    if(type==='bank'){
+      input=dbMakeAmtTextInput('', 'width:100%;min-width:50px;padding:3px 5px;border:1.5px solid #1a56db;border-radius:4px;font-size:0.82rem;font-family:inherit;background:#fffbeb;outline:none;box-sizing:border-box;');
+      input.value=parseFloat(val)>0?parseFloat(val):'';
+      input.dataset.key=key; input.dataset.num='1';
+      td.appendChild(dbMakeBankWrap(input, tr));
+      return;
+    }
     if(type==='date'){ input=document.createElement('input'); input.type='date'; input.value=val; }
     else if(type==='number'){ input=document.createElement('input'); input.type='number'; input.min='0'; input.value=parseFloat(val)>0?parseFloat(val):''; }
     else if(type==='text'){ input=document.createElement('input'); input.type='text'; input.value=val; }
     else if(type.startsWith('select')){
       const opts=type==='select-other'?dbOtherHeadOptions:type==='select-income'?dbSelect1Options:dbSelect2Options;
       const comboType=type==='select-other'?'otherHead':type==='select-income'?'select1':'select2';
-      input=dbMakeCombo(opts, comboType);
+      input=dbMakeCombo(opts, comboType, undefined, comboType==='select2'
+        ? { advToggle: { get: () => tr.dataset.expAdv === '1', set: v => dbSetRowExpAdv(tr, v) } }
+        : undefined);
       input._setValue(val);
       input.style.cssText='display:block;width:100%;min-width:120px;';
       input.dataset={};
@@ -2638,6 +2879,8 @@ function dbStartInlineEdit(tr,row,editBtn){
       input.dataset.key=key; td.appendChild(input);
     }
   });
+  dbSetRowBankAdv(tr, tr.dataset.bankAdv==='1');
+  dbSetRowExpAdv(tr, tr.dataset.expAdv==='1');
   editBtn.innerHTML='✅'; editBtn.style.background='#0ea47a'; editBtn.title='Save';
   const newBtn=editBtn.cloneNode(true); editBtn.parentNode.replaceChild(newBtn,editBtn);
   newBtn.addEventListener('click',()=>dbSaveInlineEdit(tr,row.id,newBtn));
@@ -2646,7 +2889,9 @@ function dbStartInlineEdit(tr,row,editBtn){
 async function dbSaveInlineEdit(tr,docId,saveBtn){
   const inputs=Array.from(tr.querySelectorAll('input[data-key],select[data-key]'));
   const updated={};
-  inputs.forEach(inp=>{ if(inp.dataset.key) updated[inp.dataset.key]=inp.type==='number'?parseFloat(inp.value)||0:inp.value; });
+  inputs.forEach(inp=>{ if(inp.dataset.key) updated[inp.dataset.key]=inp.dataset.num?dbParseAmt(inp.value):(inp.type==='number'?parseFloat(inp.value)||0:inp.value); });
+  updated.bankToAdv  = tr.dataset.bankAdv === '1';
+  updated.expFromAdv = tr.dataset.expAdv  === '1';
   if(!updated.date){ dbOpenDateAlert(); return; }
   const year=document.getElementById('dbTargetSheet').value;
   dbShowOverlay('Updating…');
@@ -2875,7 +3120,8 @@ function dbGetRowsForPeriod(range){
 function dbGetPeriodOpeningBalance(range){
   const obC=parseFloat(document.getElementById('dbObCash').value)||0;
   const obB=parseFloat(document.getElementById('dbObBank').value)||0;
-  let runCash=obC, runBank=obB;
+  const obA=parseFloat(document.getElementById('dbObAdv').value)||0;
+  let runCash=obC, runBank=obB, runAdv=obA;
   // For the full-year period, dbGetRowsForPeriod() returns every row in the
   // sheet UNFILTERED (see below) — so the saved fiscal-year opening balance
   // already IS the period's opening balance. Skip the carry-forward fold in
@@ -2885,15 +3131,15 @@ function dbGetPeriodOpeningBalance(range){
   // folded into "Opening Balance" here, and again as its own receipt/payment
   // line, which is what inflated Opening Balance (Bank) up to the closing
   // balance for one office's "Forum" report.
-  if(dbCurrentPeriod==='year') return {cash:runCash, bank:runBank};
+  if(dbCurrentPeriod==='year') return {cash:runCash, bank:runBank, adv:runAdv};
   dbAllPreviewRows.forEach(r=>{
     const d=(r.date||'').trim();
     if(d && range.from && d<range.from){
-      runCash += (r.op||0)+(r.lab||0)+(r.otherCash||0)-(r.bank||0);
-      runBank += (r.income||0)-(r.exp||0)+(r.bank||0);
+      const dl=dbRowDelta(r);
+      runCash += dl.cash; runBank += dl.bank; runAdv += dl.adv;
     }
   });
-  return {cash:runCash, bank:runBank};
+  return {cash:runCash, bank:runBank, adv:runAdv};
 }
 
 // ── Income & Expenditure Budget Configuration (Changeable / Unchanged / Removed) ──
@@ -3517,7 +3763,7 @@ function dbGenerateReport(type){
   if(!w){customAlert('Popup blocked. Please allow popups.');return;}
   const orgName=currentUserProfile?.name||'HMC';
   const period=range.label;
-  const titles={cashbook:'Cash Book',income:'Income Register',expenditure:'Expenditure Register',forum:'Forum (Receipts & Payments)',cheque:'Cheque Issue Register',budget:'Budget Statement'};
+  const titles={cashbook:'Cash Book',income:'Income Register',expenditure:'Expenditure Register',forum:'Forum (Receipts & Payments)',cheque:'Cheque Issue Register',budget:'Budget Statement',advance:'Advance Register'};
   const td=(content,style='')=>`<td style="border:1px solid #c8d3f0;padding:4px 7px;${style}">${content}</td>`;
   const th=(content,style='')=>`<th style="background:#1a56db;color:white;padding:6px 8px;border:1px solid #4a7cc0;${style}">${content}</th>`;
   const thL=(content,style='')=>`<th style="background:#e8f0fe;color:#1a3a6b;padding:6px 8px;border:1px solid #c8d3f0;font-weight:600;${style}">${content}</th>`;
@@ -3537,160 +3783,193 @@ function dbGenerateReport(type){
 
   let body='';
 
-  // ── CASH BOOK ──
+  // ── CASH BOOK ── (Cash | Advance | Bank on both Debit and Credit sides)
   if(type==='cashbook'){
     // Group rows by date
     const byDate={};
     rows.forEach(r=>{ const d=r.date||''; if(!d)return; if(!byDate[d])byDate[d]=[]; byDate[d].push(r); });
-    const {cash:obC, bank:obB} = dbGetPeriodOpeningBalance(range);
-    let runCash=obC, runBank=obB;
+    const {cash:obC, bank:obB, adv:obA} = dbGetPeriodOpeningBalance(range);
+    let runCash=obC, runBank=obB, runAdv=obA;
     const dates=Object.keys(byDate).sort();
+    const thA=(content,style='')=>`<th style="background:#b45309;color:white;padding:6px 8px;border:1px solid #d08a3a;${style}">${content}</th>`;
 
     body=`<table style="width:100%;border-collapse:collapse;font-size:11px;">
       <thead><tr>
-        ${th('Date','width:80px')}
-        ${th('Particulars (Dr)','width:220px')}
-        ${th('Cash (₹)','text-align:right;width:80px')}
-        ${th('Bank (₹)','text-align:right;width:80px')}
-        ${th('Particulars (Cr)','width:220px')}
-        ${th('Cash (₹)','text-align:right;width:80px')}
-        ${th('Bank (₹)','text-align:right;width:80px')}
+        ${th('Date','width:75px')}
+        ${th('Particulars (Dr)','width:200px')}
+        ${th('Cash (₹)','text-align:right;width:75px')}
+        ${thA('Advance (₹)','text-align:right;width:75px')}
+        ${th('Bank (₹)','text-align:right;width:75px')}
+        ${th('Particulars (Cr)','width:200px')}
+        ${th('Cash (₹)','text-align:right;width:75px')}
+        ${thA('Advance (₹)','text-align:right;width:75px')}
+        ${th('Bank (₹)','text-align:right;width:75px')}
       </tr></thead><tbody>`;
+
+    const cellAmt=(it,key,flag,style)=>`<td style="border:1px solid #c8d3f0;padding:3px 6px;text-align:right;${style}${key==='adv'?'background:#fffaf0;':''}">${it&&(it[key]||it[flag])?'₹'+dbFmt(it[key]):''}</td>`;
 
     dates.forEach(date=>{
       const dayRows=byDate[date];
-      const prevCash=runCash, prevBank=runBank;
-      // Accumulate day totals
-      let dayOP=0,dayLAB=0,dayOtherCash=0,dayInc=0,dayExp=0,dayBD=0;
+      const prevCash=runCash, prevBank=runBank, prevAdv=runAdv;
+      let dayOP=0,dayLAB=0,dayOtherCash=0,dayAdvRec=0,dayInc=0,dayExpBank=0,dayExpAdv=0,dayBD=0,dayBA=0;
       const otherCashItems=[], incItems=[], expItems=[];
       dayRows.forEach(r=>{
         dayOP+=(r.op||0); dayLAB+=(r.lab||0);
         if(r.otherCash&&r.otherHead){otherCashItems.push({h:tR(r,'otherHead'),v:r.otherCash}); dayOtherCash+=r.otherCash;}
+        dayAdvRec+=(r.adv||0);
         if(r.income&&r.select1){incItems.push({h:tR(r,'select1'),d:r.desc1||'',v:r.income}); dayInc+=r.income;}
-        if(r.exp&&r.select2){expItems.push({h:tR(r,'select2'),d:r.desc2||'',v:r.exp}); dayExp+=r.exp;}
-        dayBD+=(r.bank||0);
+        if(r.exp&&r.select2){
+          expItems.push({h:tR(r,'select2'),d:r.desc2||'',v:r.exp,adv:!!r.expFromAdv});
+          if(r.expFromAdv) dayExpAdv+=r.exp; else dayExpBank+=r.exp;
+        }
+        if(r.bankToAdv) dayBA+=(r.bank||0); else dayBD+=(r.bank||0);
       });
       runCash=prevCash+dayOP+dayLAB+dayOtherCash-dayBD;
-      runBank=prevBank+dayInc+dayBD-dayExp;
+      runBank=prevBank+dayInc+dayBD-dayBA-dayExpBank;
+      runAdv =prevAdv+dayAdvRec+dayBA-dayExpAdv;
 
-      // Build DR (left) and CR (right) line items
-      const drItems=[
-        {label:'Opening Balance',cash:prevCash,bank:prevBank,isOB:true},
-      ];
-      if(dayOP)drItems.push({label:'OP',cash:dayOP,bank:0});
-      if(dayLAB)drItems.push({label:'LAB',cash:dayLAB,bank:0});
-      otherCashItems.forEach(x=>drItems.push({label:x.h,cash:x.v,bank:0}));
-      incItems.forEach(x=>drItems.push({label:x.h+(x.d?` (${x.d})`:''  ),cash:0,bank:x.v}));
-      if(dayBD)drItems.push({label:'Cash Deposited to Bank',cash:dayBD,bank:dayBD,isBD:true});
+      // Debit side
+      const drItems=[ {label:'Opening Balance',cash:prevCash,adv:prevAdv,bank:prevBank,isOB:true} ];
+      if(dayOP)drItems.push({label:'OP',cash:dayOP});
+      if(dayLAB)drItems.push({label:'LAB',cash:dayLAB});
+      otherCashItems.forEach(x=>drItems.push({label:x.h,cash:x.v}));
+      if(dayAdvRec)drItems.push({label:'Advance Received',adv:dayAdvRec});
+      incItems.forEach(x=>drItems.push({label:x.h+(x.d?` (${x.d})`:''),bank:x.v}));
+      if(dayBD)drItems.push({label:'Cash Deposited to Bank (contra)',bank:dayBD});
+      if(dayBA)drItems.push({label:'Transferred from Bank to Advance (contra)',adv:dayBA});
 
+      // Credit side
       const crItems=[];
-      expItems.forEach(x=>crItems.push({label:x.h+(x.d?` (${x.d})`:''  ),cash:0,bank:x.v}));
-      if(dayBD)crItems.push({label:'Cash Deposited to Bank',cash:dayBD,bank:0});
-      crItems.push({label:'Closing Balance',cash:runCash,bank:runBank,isCB:true});
-
-      const drTotCash=prevCash+dayOP+dayLAB+dayOtherCash+(dayBD);
-      const drTotBank=prevBank+dayInc+dayBD;
-      const crTotCash=dayExp>0?dayBD+runCash:runCash+(dayBD);
-      const crTotBank=dayExp+runBank;
+      expItems.forEach(x=>crItems.push(x.adv
+        ? {label:x.h+(x.d?` (${x.d})`:''),adv:x.v}
+        : {label:x.h+(x.d?` (${x.d})`:''),bank:x.v}));
+      if(dayBD)crItems.push({label:'Cash Deposited to Bank (contra)',cash:dayBD});
+      if(dayBA)crItems.push({label:'Bank to Advance (contra)',bank:dayBA});
+      crItems.push({label:'Closing Balance',cash:runCash,adv:runAdv,bank:runBank,isCB:true});
 
       const maxR=Math.max(drItems.length,crItems.length);
       for(let i=0;i<maxR;i++){
         const dr=drItems[i], cr=crItems[i];
-        const isFirst=(i===0);
         const obStyle=dr?.isOB?'color:#c0392b;font-weight:600;':'';
         const cbStyle=cr?.isCB?'color:#16a34a;font-weight:600;':'';
         body+=`<tr style="background:white;">
-          ${isFirst?`<td rowspan="${maxR}" style="border:1px solid #c8d3f0;padding:4px 7px;vertical-align:top;font-weight:600;">${dbFmtDate(date)}</td>`:''}
+          ${i===0?`<td rowspan="${maxR}" style="border:1px solid #c8d3f0;padding:4px 7px;vertical-align:top;font-weight:600;">${dbFmtDate(date)}</td>`:''}
           <td style="border:1px solid #c8d3f0;padding:3px 6px;${obStyle}">${dr?dbEscHtml(dr.label):''}</td>
-          <td style="border:1px solid #c8d3f0;padding:3px 6px;text-align:right;${obStyle}">${dr&&(dr.cash||dr.isOB)?'₹'+dbFmt(dr.cash):''}</td>
-          <td style="border:1px solid #c8d3f0;padding:3px 6px;text-align:right;${obStyle}">${dr&&(dr.bank||dr.isOB)?'₹'+dbFmt(dr.bank):''}</td>
+          ${cellAmt(dr,'cash','isOB',obStyle)}${cellAmt(dr,'adv','isOB',obStyle)}${cellAmt(dr,'bank','isOB',obStyle)}
           <td style="border:1px solid #c8d3f0;padding:3px 6px;${cbStyle}">${cr?dbEscHtml(cr.label):''}</td>
-          <td style="border:1px solid #c8d3f0;padding:3px 6px;text-align:right;${cbStyle}">${cr&&(cr.cash||cr.isCB)?'₹'+dbFmt(cr.cash):''}</td>
-          <td style="border:1px solid #c8d3f0;padding:3px 6px;text-align:right;${cbStyle}">${cr&&(cr.bank||cr.isCB)?'₹'+dbFmt(cr.bank):''}</td>
+          ${cellAmt(cr,'cash','isCB',cbStyle)}${cellAmt(cr,'adv','isCB',cbStyle)}${cellAmt(cr,'bank','isCB',cbStyle)}
         </tr>`;
       }
-      // Total row per day — separator line is PART of the total row (bottom border)
-      const totCash=prevCash+dayOP+dayLAB+dayOtherCash+dayBD;
+      // Day totals — both sides balance: Dr = Opening + receipts, Cr = payments + closing
+      const totCash=prevCash+dayOP+dayLAB+dayOtherCash;
+      const totAdv =prevAdv+dayAdvRec+dayBA;
       const totBank=prevBank+dayInc+dayBD;
-      body+=`<tr style="background:#e8f0fe;font-weight:700;border-bottom:2px solid #1a56db;">
-        <td style="border:1px solid #c8d3f0;border-bottom:2px solid #1a56db;padding:3px 6px;"></td>
-        <td style="border:1px solid #c8d3f0;border-bottom:2px solid #1a56db;padding:3px 6px;">Total</td>
-        <td style="border:1px solid #c8d3f0;border-bottom:2px solid #1a56db;padding:3px 6px;text-align:right;">₹${dbFmt(totCash)}</td>
-        <td style="border:1px solid #c8d3f0;border-bottom:2px solid #1a56db;padding:3px 6px;text-align:right;">₹${dbFmt(totBank)}</td>
-        <td style="border:1px solid #c8d3f0;border-bottom:2px solid #1a56db;padding:3px 6px;">Total</td>
-        <td style="border:1px solid #c8d3f0;border-bottom:2px solid #1a56db;padding:3px 6px;text-align:right;">₹${dbFmt(totCash)}</td>
-        <td style="border:1px solid #c8d3f0;border-bottom:2px solid #1a56db;padding:3px 6px;text-align:right;">₹${dbFmt(totBank)}</td>
+      const tdT=(c,st='')=>`<td style="border:1px solid #c8d3f0;border-bottom:2px solid #1a56db;padding:3px 6px;${st}">${c}</td>`;
+      body+=`<tr style="background:#e8f0fe;font-weight:700;">
+        ${tdT('')}${tdT('Total')}
+        ${tdT('₹'+dbFmt(totCash),'text-align:right;')}${tdT('₹'+dbFmt(totAdv),'text-align:right;background:#fdf1d8;')}${tdT('₹'+dbFmt(totBank),'text-align:right;')}
+        ${tdT('Total')}
+        ${tdT('₹'+dbFmt(totCash),'text-align:right;')}${tdT('₹'+dbFmt(totAdv),'text-align:right;background:#fdf1d8;')}${tdT('₹'+dbFmt(totBank),'text-align:right;')}
       </tr>
-      <tr><td colspan="7" style="border:none;height:6px;background:#f8faff;border-bottom:1px solid #dde6f7;"></td></tr>`;
+      <tr><td colspan="9" style="border:none;height:6px;background:#f8faff;border-bottom:1px solid #dde6f7;"></td></tr>`;
     });
     body+='</tbody></table>';
 
   // ── FORUM (Receipts & Payments) — headwise split ──
   } else if(type==='forum'){
-    const {cash:obC, bank:obB} = dbGetPeriodOpeningBalance(range);
+    const {cash:obC, bank:obB, adv:obA} = dbGetPeriodOpeningBalance(range);
     // Aggregate by head
-    const cashHeads={OP:0,LAB:0}, bankInc={}, bankExp={};
-    let tBD=0;
+    const cashHeads={OP:0,LAB:0}, bankInc={}, bankExp={}, advExp={};
+    let tBD=0, tBA=0, tAdvRec=0;
     rows.forEach(r=>{
       cashHeads.OP+=(r.op||0); cashHeads.LAB+=(r.lab||0);
       if(r.otherHead&&r.otherCash){const k=tR(r,'otherHead');cashHeads[k]=(cashHeads[k]||0)+(r.otherCash||0);}
+      tAdvRec+=(r.adv||0);
       if(r.select1&&r.income){const k=tR(r,'select1');bankInc[k]=(bankInc[k]||0)+(r.income||0);}
-      if(r.select2&&r.exp){const k=tR(r,'select2');bankExp[k]=(bankExp[k]||0)+(r.exp||0);}
-      tBD+=(r.bank||0);
+      if(r.select2&&r.exp){const k=tR(r,'select2'); const g=r.expFromAdv?advExp:bankExp; g[k]=(g[k]||0)+(r.exp||0);}
+      if(r.bankToAdv) tBA+=(r.bank||0); else tBD+=(r.bank||0);
     });
     const tCashRec=Object.values(cashHeads).reduce((a,b)=>a+b,0);
     const tBankInc=Object.values(bankInc).reduce((a,b)=>a+b,0);
     const tBankExp=Object.values(bankExp).reduce((a,b)=>a+b,0);
-    const cbC=obC+tCashRec-tBD, cbB=obB+tBankInc+tBD-tBankExp;
+    const tAdvExp=Object.values(advExp).reduce((a,b)=>a+b,0);
+    const cbC=obC+tCashRec-tBD, cbB=obB+tBankInc+tBD-tBA-tBankExp, cbA=obA+tAdvRec+tBA-tAdvExp;
 
     const recRows=[
       ['Opening Balance (Cash)',obC,'cash'],
+      ['Opening Balance (Advance)',obA,'adv'],
       ['Opening Balance (Bank)',obB,'bank'],
       ...Object.entries(cashHeads).filter(([,v])=>v>0).map(([k,v])=>[k,v,'cash']),
+      ...(tAdvRec?[['Advance Received',tAdvRec,'adv']]:[]),
       ...Object.entries(bankInc).map(([k,v])=>[k,v,'bank']),
       ['Cash Deposited to Bank (Bank)',tBD,'bank'],
+      ...(tBA?[['Bank to Advance (Advance)',tBA,'adv']]:[]),
     ];
     const payRows=[
       ...Object.entries(bankExp).map(([k,v])=>[k,v,'bank']),
+      ...Object.entries(advExp).map(([k,v])=>[k+' (from Advance)',v,'adv']),
       ['Cash Deposited to Bank (Cash)',tBD,'cash'],
+      ...(tBA?[['Bank to Advance (Bank)',tBA,'bank']]:[]),
       ['Closing Balance (Cash)',cbC,'cash'],
+      ['Closing Balance (Advance)',cbA,'adv'],
       ['Closing Balance (Bank)',cbB,'bank'],
     ];
     const maxL=Math.max(recRows.length,payRows.length);
+    const thLA=(c,st='')=>`<th style="background:#fde9b8;color:#92400e;padding:6px 8px;border:1px solid #c8d3f0;font-weight:600;${st}">${c}</th>`;
     body=`<table style="width:100%;border-collapse:collapse;font-size:11px;">
       <thead>
         <tr>
-          <th colspan="3" style="background:#1a56db;color:white;padding:6px 8px;border:1px solid #4a7cc0;text-align:center;">Receipts</th>
+          <th colspan="4" style="background:#1a56db;color:white;padding:6px 8px;border:1px solid #4a7cc0;text-align:center;">Receipts</th>
           <th style="width:14px;border:none;background:white;"></th>
-          <th colspan="3" style="background:#1a56db;color:white;padding:6px 8px;border:1px solid #4a7cc0;text-align:center;">Payments</th>
+          <th colspan="4" style="background:#1a56db;color:white;padding:6px 8px;border:1px solid #4a7cc0;text-align:center;">Payments</th>
         </tr>
         <tr>
-          ${thL('Particulars')}${thL('Cash (₹)','text-align:right')}${thL('Bank (₹)','text-align:right')}
+          ${thL('Particulars')}${thL('Cash (₹)','text-align:right')}${thLA('Advance (₹)','text-align:right')}${thL('Bank (₹)','text-align:right')}
           <th style="border:none;background:white;width:14px;"></th>
-          ${thL('Particulars')}${thL('Cash (₹)','text-align:right')}${thL('Bank (₹)','text-align:right')}
+          ${thL('Particulars')}${thL('Cash (₹)','text-align:right')}${thLA('Advance (₹)','text-align:right')}${thL('Bank (₹)','text-align:right')}
         </tr>
       </thead><tbody>`;
+    const amt=(x,col,st)=>td(x&&x[2]===col?'₹'+dbFmt(x[1]):'','text-align:right;'+st+(col==='adv'?'background:#fffaf0;':''));
     for(let i=0;i<maxL;i++){
       const r=recRows[i], p=payRows[i];
-      const rStyle=(i<2)?'color:#c0392b;font-weight:600;':'';
+      const rStyle=(r&&r[0].startsWith('Opening'))?'color:#c0392b;font-weight:600;':'';
       const pCBStyle=(p&&p[0].startsWith('Closing'))?'color:#16a34a;font-weight:600;':'';
       body+=`<tr>
-        ${td(r?dbEscHtml(r[0]):'',rStyle)}
-        ${td(r&&r[2]==='cash'?'₹'+dbFmt(r[1]):'','text-align:right;'+rStyle)}
-        ${td(r&&r[2]==='bank'?'₹'+dbFmt(r[1]):'','text-align:right;'+rStyle)}
+        ${td(r?dbEscHtml(r[0]):'',rStyle)}${amt(r,'cash',rStyle)}${amt(r,'adv',rStyle)}${amt(r,'bank',rStyle)}
         <td style="border:none;background:#f8faff;"></td>
-        ${td(p?dbEscHtml(p[0]):'',pCBStyle)}
-        ${td(p&&p[2]==='cash'?'₹'+dbFmt(p[1]):'','text-align:right;'+pCBStyle)}
-        ${td(p&&p[2]==='bank'?'₹'+dbFmt(p[1]):'','text-align:right;'+pCBStyle)}
+        ${td(p?dbEscHtml(p[0]):'',pCBStyle)}${amt(p,'cash',pCBStyle)}${amt(p,'adv',pCBStyle)}${amt(p,'bank',pCBStyle)}
       </tr>`;
     }
-    const totRec=obC+obB+tCashRec+tBankInc+tBD;
-    const totPay=tBankExp+tBD+cbC+cbB;
     body+=`<tr style="background:#e8f0fe;font-weight:700;">
-      ${td('Total','font-weight:700')}${td('₹'+dbFmt(obC+tCashRec),'text-align:right;font-weight:700')}${td('₹'+dbFmt(obB+tBankInc+tBD),'text-align:right;font-weight:700')}
+      ${td('Total','font-weight:700')}${td('₹'+dbFmt(obC+tCashRec),'text-align:right;font-weight:700')}${td('₹'+dbFmt(obA+tAdvRec+tBA),'text-align:right;font-weight:700;background:#fdf1d8')}${td('₹'+dbFmt(obB+tBankInc+tBD),'text-align:right;font-weight:700')}
       <td style="border:none;background:#f8faff;"></td>
-      ${td('Total','font-weight:700')}${td('₹'+dbFmt(tBD+cbC),'text-align:right;font-weight:700')}${td('₹'+dbFmt(tBankExp+cbB),'text-align:right;font-weight:700')}
+      ${td('Total','font-weight:700')}${td('₹'+dbFmt(tBD+cbC),'text-align:right;font-weight:700')}${td('₹'+dbFmt(tAdvExp+cbA),'text-align:right;font-weight:700;background:#fdf1d8')}${td('₹'+dbFmt(tBankExp+tBA+cbB),'text-align:right;font-weight:700')}
     </tr></tbody></table>`;
+
+  // ── ADVANCE REGISTER ──
+  } else if(type==='advance'){
+    const {adv:obA} = dbGetPeriodOpeningBalance(range);
+    const items=[];
+    rows.slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')).forEach(r=>{
+      if(r.adv) items.push({date:r.date, part:'Advance Received', head:'', desc:'', rec:r.adv, pay:0});
+      if(r.bankToAdv && r.bank) items.push({date:r.date, part:'Transferred from Bank', head:'', desc:'', rec:r.bank, pay:0});
+      if(r.expFromAdv && r.exp) items.push({date:r.date, part:'Expenditure', head:tR(r,'select2'), desc:r.desc2||'', rec:0, pay:r.exp});
+    });
+    const thA=(c,st='')=>`<th style="background:#b45309;color:white;padding:6px 8px;border:1px solid #d08a3a;${st}">${c}</th>`;
+    body=`<table style="width:100%;border-collapse:collapse;font-size:11px;">
+      <thead><tr>${thA('#')}${thA('Date')}${thA('Particulars')}${thA('Expenditure Head')}${thA('Description (Cheque/Name)')}${thA('Received (₹)','text-align:right')}${thA('Spent (₹)','text-align:right')}${thA('Balance (₹)','text-align:right')}</tr></thead><tbody>`;
+    let bal=obA, tRec=0, tPay=0;
+    body+=`<tr style="background:#fff7e6;">${td('')}${td('')}${td('Opening Balance','color:#c0392b;font-weight:600')}${td('')}${td('')}${td('')}${td('')}${td('₹'+dbFmt(obA),'text-align:right;color:#c0392b;font-weight:600')}</tr>`;
+    items.forEach((it,i)=>{
+      bal+=it.rec-it.pay; tRec+=it.rec; tPay+=it.pay;
+      body+=`<tr style="background:${i%2?'#fffbf2':'white'};">
+        ${td(i+1,'text-align:center')}${td(dbFmtDate(it.date||''))}${td(dbEscHtml(it.part))}${td(dbEscHtml(it.head))}${td(dbEscHtml(it.desc))}
+        ${td(it.rec?'₹'+dbFmt(it.rec):'','text-align:right')}${td(it.pay?'₹'+dbFmt(it.pay):'','text-align:right')}${td('₹'+dbFmt(bal),'text-align:right;font-weight:600')}
+      </tr>`;
+    });
+    if(!items.length) body+=`<tr><td colspan="8" style="border:1px solid #c8d3f0;padding:12px;text-align:center;color:#6b7280;font-style:italic;">No Advance transactions in this period.</td></tr>`;
+    body+=`<tr style="background:#fde9b8;font-weight:700;">${td('')}${td('')}<td colspan="3" style="border:1px solid #c8d3f0;padding:4px 7px;font-weight:700;">Total / Closing Balance</td>${td('₹'+dbFmt(tRec),'text-align:right;font-weight:700')}${td('₹'+dbFmt(tPay),'text-align:right;font-weight:700')}${td('₹'+dbFmt(bal),'text-align:right;font-weight:700;color:#16a34a')}</tr>`;
+    body+='</tbody></table>';
 
   // ── INCOME REGISTER — heads as columns, dates as rows ──
   } else if(type==='income'){
@@ -3825,11 +4104,11 @@ function dbGenerateReport(type){
 async function dbDownloadTemplate(){
   if(!window.XLSX){customAlert('Excel library not loaded yet.');return;}
   const wb=XLSX.utils.book_new();
-  const headers=['Date (dd-mm-yyyy)','OP','LAB','Other Cash Head','Other Cash','Income Head (Bank)','Description','Other Income','Expenditure Head','Description (Cheque No./Name)','Expenditure','Cash Deposited to Bank'];
+  const headers=['Date (dd-mm-yyyy)','OP','LAB','Other Cash Head','Other Cash','Advance','Income Head (Bank)','Description','Other Income','Expenditure Head','Description (Cheque No./Name)','Expenditure','Exp. from Advance (Y/N)','Cash Deposited to Bank','Bank to Advance (Y/N)'];
   const entryData=[headers];
   for(let i=0;i<20;i++)entryData.push(Array(headers.length).fill(''));
   const wsEntry=XLSX.utils.aoa_to_sheet(entryData);
-  wsEntry['!cols']=[{wch:18},{wch:10},{wch:10},{wch:22},{wch:14},{wch:22},{wch:24},{wch:14},{wch:22},{wch:28},{wch:14},{wch:22}];
+  wsEntry['!cols']=[{wch:18},{wch:10},{wch:10},{wch:22},{wch:14},{wch:12},{wch:22},{wch:24},{wch:14},{wch:22},{wch:28},{wch:14},{wch:12},{wch:22},{wch:12}];
   const maxLen=Math.max(dbOtherHeadEn.length,dbSelect1En.length,dbSelect2En.length,1);
   const listsData=[['Other Cash Head','Income Head (Bank)','Expenditure Head']];
   for(let i=0;i<maxLen;i++)listsData.push([dbOtherHeadEn[i]||'',dbSelect1En[i]||'',dbSelect2En[i]||'']);
@@ -3859,17 +4138,27 @@ function dbHandleExcelUpload(event){
       const validOH=new Set(dbOtherHeadEn.map(v=>v.toLowerCase()));
       const validS1=new Set(dbSelect1En.map(v=>v.toLowerCase()));
       const validS2=new Set(dbSelect2En.map(v=>v.toLowerCase()));
+      // Column positions: new template (with Advance columns) or the older 12-column one
+      const hdr=(rows[0]||[]).map(h=>String(h||'').trim().toLowerCase());
+      const isNew=hdr[5]==='advance';
+      const C=isNew
+        ? {op:1,lab:2,oh:3,oc:4,adv:5,s1:6,d1:7,inc:8,s2:9,d2:10,exp:11,expAdv:12,bank:13,bankAdv:14}
+        : {op:1,lab:2,oh:3,oc:4,adv:-1,s1:5,d1:6,inc:7,s2:8,d2:9,exp:10,expAdv:-1,bank:11,bankAdv:-1};
+      const yes=v=>/^(y|yes|1|true|adv|advance)$/i.test(String(v||'').trim());
       dataRows.forEach((r,idx)=>{
         const trEl=formRows[idx]; if(!trEl)return;
         const pd=dbParseExcelDate(String(r[0]||'').trim());
         if(pd)trEl.querySelector('.db-date').value=pd;
         const setNum=(cls,val)=>{const n=parseFloat(String(val).replace(/[^0-9.]/g,''));if(!isNaN(n)&&n>0)trEl.querySelector(cls).value=n;};
-        setNum('.db-op',r[1]);setNum('.db-lab',r[2]);setNum('.db-otherCash',r[4]);
-        setNum('.db-income',r[7]);setNum('.db-exp',r[10]);setNum('.db-bank',r[11]);
-        if(r[6])trEl.querySelector('.db-desc1').value=String(r[6]).trim();
-        if(r[9])trEl.querySelector('.db-desc2').value=String(r[9]).trim();
+        setNum('.db-op',r[C.op]);setNum('.db-lab',r[C.lab]);setNum('.db-otherCash',r[C.oc]);
+        if(C.adv>=0)setNum('.db-adv',r[C.adv]);
+        setNum('.db-income',r[C.inc]);setNum('.db-exp',r[C.exp]);setNum('.db-bank',r[C.bank]);
+        if(r[C.d1])trEl.querySelector('.db-desc1').value=String(r[C.d1]).trim();
+        if(r[C.d2])trEl.querySelector('.db-desc2').value=String(r[C.d2]).trim();
         const setDrop=(type,val,validSet)=>{const v=String(val||'').trim();if(v&&validSet.has(v.toLowerCase())){const h=trEl.querySelector('.db-combo-val.db-'+type);if(h&&h.parentElement&&h.parentElement._setValue)h.parentElement._setValue(v);}};
-        setDrop('otherHead',r[3],validOH);setDrop('select1',r[5],validS1);setDrop('select2',r[8],validS2);
+        setDrop('otherHead',r[C.oh],validOH);setDrop('select1',r[C.s1],validS1);setDrop('select2',r[C.s2],validS2);
+        if(C.expAdv>=0 && yes(r[C.expAdv])) dbSetRowExpAdv(trEl,true);
+        if(C.bankAdv>=0 && yes(r[C.bankAdv])) dbSetRowBankAdv(trEl,true);
       });
       dbShowMsg(`${dataRows.length} row(s) loaded from Excel.`,'success');
     }catch(err){customAlert('Failed to read Excel: '+err.message);}
@@ -3921,10 +4210,10 @@ function dbDownloadCashbookExcel() {
 
   const headers = [
     'Date','OP','LAB',
-    'Other Cash Head','Other Cash',
+    'Other Cash Head','Other Cash','Advance',
     'Income Head (Bank)','Description','Other Income',
-    'Expenditure Head','Desc. (Cheque/Name)','Expenditure',
-    'Cash Deposited to Bank'
+    'Expenditure Head','Desc. (Cheque/Name)','Expenditure','Exp. From',
+    'Cash Deposited to Bank','Bank to Advance'
   ];
 
   const data = [headers];
@@ -3935,39 +4224,36 @@ function dbDownloadCashbookExcel() {
       r.lab   || '',
       tH(r.otherHead||''),
       r.otherCash || '',
+      r.adv || '',
       tH(r.select1||''),
       r.desc1 || '',
       r.income || '',
       tH(r.select2||''),
       r.desc2 || '',
       r.exp   || '',
-      r.bank  || ''
+      r.exp ? (r.expFromAdv ? 'Advance' : 'Bank') : '',
+      (!r.bankToAdv && r.bank) || '',
+      (r.bankToAdv && r.bank) || ''
     ]);
   });
 
   // Totals row
   const sum = f => exportRows.reduce((s,r)=>s+(r[f]||0),0);
-  data.push([
-    'Total','','',
-    '','',
-    '','','',
-    '','','',
-    ''
-  ]);
-  data[data.length-1][1]  = sum('op');
-  data[data.length-1][2]  = sum('lab');
-  data[data.length-1][4]  = sum('otherCash');
-  data[data.length-1][7]  = sum('income');
-  data[data.length-1][10] = sum('exp');
-  data[data.length-1][11] = sum('bank');
+  const sumIf = (f,pred) => exportRows.reduce((s,r)=>s+(pred(r)?(r[f]||0):0),0);
+  const tRow = Array(headers.length).fill('');
+  tRow[0]='Total';
+  tRow[1]=sum('op'); tRow[2]=sum('lab'); tRow[4]=sum('otherCash'); tRow[5]=sum('adv');
+  tRow[8]=sum('income'); tRow[11]=sum('exp');
+  tRow[13]=sumIf('bank',r=>!r.bankToAdv); tRow[14]=sumIf('bank',r=>!!r.bankToAdv);
+  data.push(tRow);
 
   const ws = XLSX.utils.aoa_to_sheet(data);
   ws['!cols'] = [
     {wch:12},{wch:8},{wch:8},
-    {wch:22},{wch:12},
+    {wch:22},{wch:12},{wch:12},
     {wch:24},{wch:22},{wch:12},
-    {wch:24},{wch:26},{wch:12},
-    {wch:18}
+    {wch:24},{wch:26},{wch:12},{wch:10},
+    {wch:18},{wch:16}
   ];
 
   // Style header row bold (basic styling)
@@ -3984,28 +4270,35 @@ function dbDownloadCashbookExcel() {
   // Add a summary sheet
   const obC = parseFloat(document.getElementById('dbObCash').value)||0;
   const obB = parseFloat(document.getElementById('dbObBank').value)||0;
-  const tOP  = sum('op'), tLAB=sum('lab'), tOC=sum('otherCash');
-  const tInc = sum('income'), tBD=sum('bank'), tExp=sum('exp');
+  const obA = parseFloat(document.getElementById('dbObAdv').value)||0;
+  const tOP  = sum('op'), tLAB=sum('lab'), tOC=sum('otherCash'), tAdvRec=sum('adv');
+  const tInc = sum('income');
+  const tBD  = sumIf('bank',r=>!r.bankToAdv), tBA=sumIf('bank',r=>!!r.bankToAdv);
+  const tExpB= sumIf('exp',r=>!r.expFromAdv), tExpA=sumIf('exp',r=>!!r.expFromAdv);
   const cbC  = obC+tOP+tLAB+tOC-tBD;
-  const cbB  = obB+tInc+tBD-tExp;
+  const cbB  = obB+tInc+tBD-tBA-tExpB;
+  const cbA  = obA+tAdvRec+tBA-tExpA;
   const summary = [
     ['Cash Book Summary'],
     ['Organisation', orgName],
     ['Period', periodLabel],
     [''],
-    ['Item','Cash (₹)','Bank (₹)'],
-    ['Opening Balance', obC, obB],
-    ['OP Collections', tOP, ''],
-    ['LAB Collections', tLAB, ''],
-    ['Other Cash Receipts', tOC, ''],
-    ['Other Income (Bank)', '', tInc],
-    ['Cash Deposited to Bank', tBD, tBD],
-    ['Expenditure', '', tExp],
+    ['Item','Cash (₹)','Advance (₹)','Bank (₹)'],
+    ['Opening Balance', obC, obA, obB],
+    ['OP Collections', tOP, '', ''],
+    ['LAB Collections', tLAB, '', ''],
+    ['Other Cash Receipts', tOC, '', ''],
+    ['Advance Received', '', tAdvRec, ''],
+    ['Other Income (Bank)', '', '', tInc],
+    ['Cash Deposited to Bank', -tBD, '', tBD],
+    ['Bank to Advance', '', tBA, -tBA],
+    ['Expenditure from Bank', '', '', -tExpB],
+    ['Expenditure from Advance', '', -tExpA, ''],
     [''],
-    ['Closing Balance', cbC, cbB],
+    ['Closing Balance', cbC, cbA, cbB],
   ];
   const wsSummary = XLSX.utils.aoa_to_sheet(summary);
-  wsSummary['!cols'] = [{wch:26},{wch:16},{wch:16}];
+  wsSummary['!cols'] = [{wch:26},{wch:16},{wch:16},{wch:16}];
   XLSX.utils.book_append_sheet(wb, wsSummary, 'Summary');
 
   const fileName = `CashBook_${orgName}_${periodLabel.replace(/[/\s–]/g,'-')}.xlsx`;
